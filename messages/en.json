@@ -8,7 +8,7 @@
     "projectsButton": "View my projects",
     "contactButton": "Contact me",
     "experienceLabel": "Experience",
-    "experienceValue": "+4 yrs",
+    "experienceValue": "+3 yrs",
     "altPortrait": "Portrait Elvis Sylvano",
     "verified": "Verified"
   },
@@ -28,7 +28,7 @@
     "titlePrefix": "Hello — My name is",
     "titleName": "Elvis",
     "titleSuffix": "Sylvano",
-    "description": "I am a dedicated developer who enjoys taking on challenges and expanding skills across diverse projects. My curiosity helps me adapt quickly to new trends and optimize my work. I strive to build performant, scalable solutions tailored to users.",
+    "description": "I'm the kind of developer who's driven by constant curiosity and loves when there's a tricky technical problem to solve... that's definitely the kind of thing I enjoy exploring. I'm someone who's straightforward and learns quickly. For me, whether it's debugging or finishing a level in a game, the satisfaction comes from how you overcome the challenge. So I strive to create solutions that are performant, scalable, and user-friendly, with always this desire to do better and go further.",
     "badges": ["Autonomous", "Curious", "Methodical"],
     "statsLabel": "Projects completed",
     "cvButton": "Download CV"
@@ -45,6 +45,16 @@
         "bullets": [
           "Deepening advanced software architectures and distributed systems.",
           "Academic projects focused on performance and scalable application design."
+        ]
+      },
+      {
+        "id": "formation",
+        "title": "DevOps Training",
+        "company": "Orange Digital Center",
+        "date": "March 2026",
+        "bullets": [
+          "Discovery of DevOps and automated application deployment.",
+          "Mastery of containerization tools (Docker), CI/CD (GitHub Actions & GitLab CI), and code analysis (SonarQube)."
         ]
       },
       {
@@ -138,7 +148,7 @@
       {
         "id": "tools",
         "title": "Tools",
-        "items": ["Git / GitHub", "Docker", "AWS (S3, EC2)", "Figma"]
+        "items": ["Git / GitHub", "GitLab", "Docker", "AWS (S3, EC2)", "Figma"]
       }
     ]
   },

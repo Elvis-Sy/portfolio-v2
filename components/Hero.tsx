@@ -85,7 +85,7 @@ const Hero = () => {
               <Image
                 alt={t("altPortrait")}
                 fill
-                className="object-cover grayscale transition-all duration-700 hover:grayscale-0"
+                className="object-cover md:grayscale transition-all duration-700 hover:grayscale-0"
                 src="/me/profil.jpg"
                 priority
               />

@@ -47,7 +47,7 @@ const About = () => {
               </span>{" "}
               {t("titleSuffix")}
             </h3>
-            <p className="text-foreground-light/80 dark:text-foreground-dark/80 text-lg leading-relaxed">
+            <p className="text-foreground-light/80 dark:text-foreground-dark/80 text-md leading-relaxed">
               {t("description")}
             </p>
 
@@ -76,7 +76,7 @@ const About = () => {
               <div className="bg-background-dark aspect-video overflow-hidden rounded-xl shadow-2xl">
                 <video
                   className="h-full w-full object-cover opacity-80"
-                  src="https://www.w3schools.com/html/mov_bbb.mp4"
+                  src="/me/demos.mp4"
                   autoPlay
                   muted
                   loop

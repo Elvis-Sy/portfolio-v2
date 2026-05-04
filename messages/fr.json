@@ -4,14 +4,11 @@
     "titlePrefix": "Transformer la",
     "titleHighlight": "technologie",
     "titleSuffix": "en solutions efficaces",
-    "typewriter": [
-      "Développeur web Full-Stack",
-      "Ingénieur DevOps Junior"
-    ],
+    "typewriter": ["Développeur web Full-Stack", "Ingénieur DevOps Junior"],
     "projectsButton": "Voir mes projets",
     "contactButton": "Contactez-moi",
     "experienceLabel": "Expérience",
-    "experienceValue": "+4 ans",
+    "experienceValue": "+3 ans",
     "altPortrait": "Portrait Elvis Sylvano",
     "verified": "Vérifié"
   },
@@ -31,12 +28,8 @@
     "titlePrefix": "Bonjour — Je m'appelle",
     "titleName": "Elvis",
     "titleSuffix": "Sylvano",
-    "description": "Je suis un développeur dévoué qui adore relever les défis et étendre ses compétences sur différents projets. Ma curiosité me permet de m'adapter rapidement aux nouvelles tendances pour optimiser mes développements. Ainsi, je m'efforce de créer des solutions performantes, évolutives et adaptées aux utilisateurs.",
-    "badges": [
-      "Autonome",
-      "Curieux",
-      "Méthodique"
-    ],
+    "description": "Je suis le genre de développeur qui est animé par une curiosité constante et qui adore quand il y a un problème technique un peu tordu à résoudre... c’est le genre de situation que j’aime particulièrement explorer. Je suis quelqu'un de direct et qui apprend vite. Pour moi, que ce soit en train de résoudre un bug ou de finir un niveau dans un jeu, la satisfaction vient du défi et de la manière dont on le surmonte. Ainsi, je m'efforce de créer des solutions performantes, évolutives et adaptées aux utilisateurs, avec toujours cette envie de faire mieux et d’aller plus loin.",
+    "badges": ["Autonome", "Curieux", "Méthodique"],
     "statsLabel": "Projets réalisés",
     "cvButton": "Télécharger CV"
   },
@@ -52,6 +45,16 @@
         "bullets": [
           "Approfondissement des architectures logicielles avancées et des systèmes distribués.",
           "Réalisation de projets académiques orientés performance et conception d'applications évolutives."
+        ]
+      },
+      {
+        "id": "formation",
+        "title": "Formation en DevOps",
+        "company": "Orange Digital Center",
+        "date": "Mars 2026",
+        "bullets": [
+          "Découverte du DevOps et déploiement automatique des applications.",
+          "Maîtrise des outils de conteneurisation (Docker), de CI/CD (GitHub Actions & GitLab CI) et d'analyse de code (SonarQube)."
         ]
       },
       {
@@ -122,12 +125,7 @@
       {
         "id": "languages",
         "title": "Langages",
-        "items": [
-          "JavaScript (ES6+)",
-          "TypeScript",
-          "Python",
-          "HTML5/CSS3"
-        ]
+        "items": ["JavaScript (ES6+)", "TypeScript", "Python", "HTML5/CSS3"]
       },
       {
         "id": "frameworks",
@@ -145,22 +143,12 @@
       {
         "id": "databases",
         "title": "Bases de données",
-        "items": [
-          "PostgreSQL",
-          "MongoDB",
-          "MySQL",
-          "Supabase"
-        ]
+        "items": ["PostgreSQL", "MongoDB", "MySQL", "Supabase"]
       },
       {
         "id": "tools",
         "title": "Outils",
-        "items": [
-          "Git / GitHub",
-          "Docker",
-          "AWS (S3, EC2)",
-          "Figma"
-        ]
+        "items": ["Git / GitHub", "GitLab", "Docker", "AWS (S3, EC2)", "Figma"]
       }
     ]
   },
