@@ -20,7 +20,7 @@ const Experience = () => {
       id="experience"
     >
       <div className="from-background-light dark:from-background-dark absolute top-0 right-0 left-0 z-10 h-32 bg-linear-to-b to-transparent"></div>
-      <div className="relative z-20 mx-auto max-w-4xl px-6">
+      <div className="relative z-20 mx-auto max-w-6xl px-6">
         <div className="mb-16 space-y-4 text-center">
           <h2 className="text-primary text-sm font-bold tracking-widest uppercase">
             {t("sectionLabel")}
