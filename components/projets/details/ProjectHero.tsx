@@ -10,7 +10,7 @@ type Props = {
   image: string
   gradient: [string, string]
   liveUrl: string
-  sourceUrl: string
+  sourceUrl?: string
   liveLabel: string
   sourceLabel: string
   techLabel: string
@@ -62,19 +62,25 @@ const ProjectHero = ({
           <div className="flex flex-wrap gap-4">
             <Link
               href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="bg-primary shadow-primary/20 inline-flex items-center gap-2 rounded-xl px-6 py-3 font-bold text-white shadow-lg transition-all hover:brightness-110"
             >
               {liveLabel}
               <ExternalLink size={16} />
             </Link>
 
-            <Link
-              href={sourceUrl}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 font-bold text-slate-900 transition-all hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700"
-            >
-              {sourceLabel}
-              <Code2 size={16} />
-            </Link>
+            {sourceUrl && (
+              <Link
+                href={sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 font-bold text-slate-900 transition-all hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700"
+              >
+                {sourceLabel}
+                <Code2 size={16} />
+              </Link>
+            )}
           </div>
 
           <div className="space-y-4 pt-4">

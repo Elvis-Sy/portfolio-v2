@@ -6,34 +6,22 @@ import Autoplay from "embla-carousel-autoplay"
 import { ChevronRight, ChevronLeft } from "lucide-react"
 import Button from "../ui/Button"
 import ProjectCard from "./parts/ProjectCard"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import {
   PROJECT_DETAIL_META,
+  PROJECT_ORDER,
   getProjectStackAll,
 } from "./details/projectDetails.data"
 
-type ProjectBase = {
-  id: string
-  tags: string[]
-  href?: string
-  gradient?: [string, string]
-}
+const baseProjects = PROJECT_ORDER.map((id) => {
+  const { gradient, image } = PROJECT_DETAIL_META[id]
 
-const projectIds = ["flotmax", "moodspace", "portfolio-2", "portfolio"] as const
-
-const baseProjects: ProjectBase[] = projectIds.map((id) => {
-  const meta = PROJECT_DETAIL_META[id]
-
-  return {
-    id,
-    tags: getProjectStackAll(id),
-    href: `projects/${id}`,
-    gradient: meta.gradient,
-  }
+  return { id, image, gradient, tags: getProjectStackAll(id) }
 })
 
 const Projets = () => {
   const t = useTranslations("Projets")
+  const locale = useLocale()
   const autoplay = useMemo(
     () =>
       Autoplay({
@@ -63,6 +51,7 @@ const Projets = () => {
 
   const projects = baseProjects.map((project) => ({
     ...project,
+    href: `/${locale}/projects/${project.id}`,
     title: t(`projects.${project.id}.title`),
     desc: t(`projects.${project.id}.desc`),
   }))

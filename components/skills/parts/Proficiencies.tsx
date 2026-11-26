@@ -1,8 +1,7 @@
 "use client"
 
-import { Layers, Code, Database, Box } from "lucide-react"
+import { Layers, Code, Database, Box, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
-import type { ComponentType } from "react"
 
 type Category = {
   id: string
@@ -10,7 +9,7 @@ type Category = {
   items: string[]
 }
 
-const iconById: Record<string, ComponentType<any>> = {
+const iconById: Record<string, LucideIcon> = {
   languages: Code,
   frameworks: Layers,
   databases: Database,

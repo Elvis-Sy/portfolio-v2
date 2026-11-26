@@ -1,8 +1,19 @@
 import type { ProjectDetailMeta } from "./types"
 
-export const PROJECT_ORDER = ["flotmax", "moodspace", "portfolio-2", "portfolio"] as const
+export const PROJECT_ORDER = ["vokatrao", "flotmax", "moodspace", "portfolio-2", "portfolio"] as const
 
 export const PROJECT_DETAIL_META: Record<string, ProjectDetailMeta> = {
+  vokatrao: {
+    id: "vokatrao",
+    image: "/projects/vokatrao.png",
+    gradient: ["#FA9C75", "#B0491F"],
+    liveUrl: "https://vokatrao.vercel.app",
+    // sourceUrl omis : code source confidentiel, bouton masqué
+    stack: {
+      frontend: ["Next.js", "TypeScript", "Tailwind CSS"],
+      backend: ["PostgreSQL", "Drizzle ORM", "Docker"],
+    },
+  },
   flotmax: {
     id: "flotmax",
     image: "/projects/flotmax.png",

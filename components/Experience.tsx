@@ -36,10 +36,10 @@ const Experience = () => {
               key={exp.id}
               className="group relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse"
             >
-              <div className="border-primary/40 bg-charcoal text-primary z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+              <div className="border-primary/40 bg-charcoal text-primary z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 md:absolute md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2">
                 <span className="bg-primary/60 size-3 rounded-full"></span>
               </div>
-              <div className="group-hover:border-primary/50 w-[calc(100%-4rem)] rounded-2xl border border-slate-700/50 bg-slate-900/80 p-6 shadow-xl backdrop-blur-md transition-colors md:w-[45.3%]">
+              <div className="group-hover:border-primary/50 w-[calc(100%-4rem)] rounded-2xl border border-slate-700/50 bg-slate-900/80 p-6 shadow-xl backdrop-blur-md transition-colors md:w-[calc(50%-2.5rem)]">
                 <div className="mb-2 flex flex-col justify-between gap-2 md:flex-row md:items-center">
                   <h4 className="text-lg font-bold text-white">{exp.title}</h4>
                   <time className="text-primary bg-primary/10 rounded px-2 py-1 text-xs font-bold tracking-wider uppercase">

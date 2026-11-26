@@ -37,7 +37,7 @@ const Input = ({
 
       {textarea ? (
         <textarea
-          {...(props as any)}
+          {...(props as React.TextareaHTMLAttributes<HTMLTextAreaElement>)}
           rows={rows}
           className={cls}
           aria-invalid={error ? "true" : undefined}

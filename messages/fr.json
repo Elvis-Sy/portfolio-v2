@@ -39,12 +39,22 @@
     "items": [
       {
         "id": "student",
-        "title": "Étudiant en Master",
+        "title": "Master en Informatique",
         "company": "École Nationale d'Informatique",
-        "date": "2025 - Présent",
+        "date": "2026",
         "bullets": [
-          "Approfondissement des architectures logicielles avancées et des systèmes distribués.",
-          "Réalisation de projets académiques orientés performance et conception d'applications évolutives."
+          "Obtention d'un Master en Informatique dans le parcours \"Ingénierie Logicielle et Systèmes d'Information\".",
+          "Approfondissement des architectures logicielles avancées et des systèmes distribués, à travers des projets académiques orientés performance et applications évolutives."
+        ]
+      },
+      {
+        "id": "stage3",
+        "title": "Stagiaire Développeur web",
+        "company": "ILON'ALA",
+        "date": "Juin - Oct 2026",
+        "bullets": [
+          "Conception et développement de Vokatrao, un SaaS multi-tenant de gestion agricole et d'élevage (Next.js, TypeScript, PostgreSQL).",
+          "Isolation des données par exploitation (Row-Level Security) et gestion des accès par rôles."
         ]
       },
       {
@@ -61,9 +71,9 @@
         "id": "bachelor",
         "title": "Licence en Informatique",
         "company": "École Nationale d'Informatique",
-        "date": "2025",
+        "date": "2024",
         "bullets": [
-          "Obtention d'une Licence en Informatique dans le parcours \"Génie logiciel et Bases de données\".",
+          "Obtention d'une Licence en Informatique dans le parcours \"Ingénierie Logicielle et Systèmes d'Information\".",
           "Acquisition de solides bases en algorithmique, structures de données et génie logiciel."
         ]
       },
@@ -160,6 +170,10 @@
     "linkLabel": "Voir informations",
     "moreLabel": "autre(s)",
     "projects": {
+      "vokatrao": {
+        "title": "Vokatrao",
+        "desc": "SaaS pour se lancer dans l'agriculture et suivre son exploitation, même de loin"
+      },
       "flotmax": {
         "title": "FlotMax",
         "desc": "Application aidant pour les problèmes de flot maximal"
@@ -224,6 +238,48 @@
       "statsTitle": "Resultats mesurables"
     },
     "projects": {
+      "vokatrao": {
+        "summary": "Le carnet de bord en ligne d'une exploitation agricole à Madagascar : il guide ceux qui débutent dans l'élevage ou les cultures, puis permet de suivre son exploitation au quotidien, sur place ou de loin.",
+        "challenge": "Se lancer dans l'agriculture sans expérience, c'est souvent se tromper de budget. Et pour la diaspora ou les citadins qui investissent dans une exploitation, impossible de savoir ce qui se passe sur le terrain ni si elle gagne de l'argent.",
+        "challengePoints": [
+          "Donner aux débutants des repères fiables (durée du cycle, race ou variété, logement, budget) avant même de créer un compte.",
+          "Permettre aux propriétaires qui vivent loin de suivre chaque dépense, perte et récolte à distance.",
+          "Rester simple à utiliser, même avec une connexion faible, pour une équipe où chacun note sa part."
+        ],
+        "solution": "Une plateforme en trois temps : des guides de production relus par des agronomes, une simulation pour chiffrer son projet, puis une application où l'on note ce qui se passe et qui fait les comptes (stock, dépenses, marge) toute seule.",
+        "solutionHighlight": "Du premier projet chiffré au suivi quotidien, chacun sait à tout moment si son exploitation gagne de l'argent, même à des milliers de kilomètres.",
+        "features": [
+          {
+            "title": "Guides pour débuter",
+            "desc": "Fiches par production (poulet de chair, pondeuses, tomate...) vérifiées par des agronomes, accessibles sans compte."
+          },
+          {
+            "title": "Simulation de projet",
+            "desc": "Choix d'une production et de sa taille pour estimer le budget de départ."
+          },
+          {
+            "title": "Suivi à distance",
+            "desc": "Journal de chaque lot, stocks avec alertes avant rupture, dépenses, ventes et marge par lot."
+          },
+          {
+            "title": "Travail en équipe",
+            "desc": "Chaque exploitation a son espace fermé, avec des rôles pour décider qui voit quoi."
+          }
+        ],
+        "stats": [
+          {
+            "value": "4",
+            "label": "Activités supportées"
+          },
+          {
+            "value": "7 jours",
+            "label": "Essai gratuit"
+          }
+        ],
+        "timeline": "5 mois",
+        "role": "Développeur full-stack",
+        "industry": "Agribusiness"
+      },
       "flotmax": {
         "summary": "Plateforme pedagogique pour resoudre, simuler et visualiser les problemes de flot maximal avec une interface simple et rapide.",
         "challenge": "On nous a demandé de programmer le processus et les étapes de calcul pour résoudre un problème de flot maximal afin de faciler la vérification sur papier.",

@@ -11,8 +11,9 @@ type Project = {
   title: string
   tags: string[]
   desc: string
-  gradient?: [string, string]
-  href?: string
+  image: string
+  gradient: [string, string]
+  href: string
 }
 
 type Props = {
@@ -78,7 +79,7 @@ const ProjectCard = React.memo(({ project, linkLabel, moreLabel }: Props) => {
       <div
         className="relative flex h-100 w-full max-w-148 flex-col justify-end rounded-3xl p-8"
         style={{
-          background: `linear-gradient(120deg, ${project.gradient?.[0]}, ${project.gradient?.[1]})`,
+          background: `linear-gradient(120deg, ${project.gradient[0]}, ${project.gradient[1]})`,
         }}
       >
         <Image
@@ -89,7 +90,7 @@ const ProjectCard = React.memo(({ project, linkLabel, moreLabel }: Props) => {
         />
 
         <Image
-          src={`/projects/${project.id}.png`}
+          src={project.image}
           alt={project.title}
           width={500}
           height={300}
@@ -139,7 +140,7 @@ const ProjectCard = React.memo(({ project, linkLabel, moreLabel }: Props) => {
             </p>
 
             <Link
-              href={project.href ?? "#"}
+              href={project.href}
               className="text-primary inline-flex items-center gap-2 font-bold hover:underline"
             >
               {linkLabel}

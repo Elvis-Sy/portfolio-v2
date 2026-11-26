@@ -1,8 +1,7 @@
 "use client"
 
-import { Terminal, Database, Cloud, PencilRulerIcon } from "lucide-react"
+import { Terminal, Database, Cloud, PencilRulerIcon, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
-import type { ComponentType } from "react"
 
 type Expertise = {
   id: string
@@ -10,7 +9,7 @@ type Expertise = {
   desc: string
 }
 
-const iconById: Record<string, ComponentType<any>> = {
+const iconById: Record<string, LucideIcon> = {
   frontend: Terminal,
   backend: Database,
   cloud: Cloud,

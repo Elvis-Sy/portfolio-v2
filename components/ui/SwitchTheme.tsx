@@ -1,63 +1,52 @@
 "use client"
 
-import React, { useEffect, useState } from "react"
+import { useEffect, useSyncExternalStore } from "react"
 import { Sun, Moon } from "lucide-react"
 
-const STORAGE_KEY = "theme"
-const COOKIE_KEY = "theme"
+const THEME_KEY = "theme"
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365
 
+type Theme = "dark" | "light"
+
+// The source of truth is the "dark" class on <html> (set server-side from the cookie).
+// Every SwitchTheme instance subscribes to it, so they all stay in sync.
+const subscribe = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange)
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
+  return () => observer.disconnect()
+}
+
+const getSnapshot = () => document.documentElement.classList.contains("dark")
+const getServerSnapshot = () => false
+
+const applyTheme = (theme: Theme) => {
+  document.documentElement.classList.toggle("dark", theme === "dark")
+  try {
+    localStorage.setItem(THEME_KEY, theme)
+  } catch {}
+  document.cookie = `${THEME_KEY}=${theme}; path=/; max-age=${COOKIE_MAX_AGE}; samesite=lax`
+}
+
 export default function SwitchTheme() {
-  const [isDark, setIsDark] = useState(false)
-  const [mounted, setMounted] = useState(false)
+  const isDark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 
+  // No cookie yet: fall back to the theme saved in localStorage.
   useEffect(() => {
+    if (/(?:^|; )theme=(dark|light)/.test(document.cookie)) return
     try {
-      const match = document.cookie.match(/(?:^|; )theme=([^;]+)/)
-
-      if (match?.[1] === "dark") {
-        setIsDark(true)
-      } else if (match?.[1] === "light") {
-        setIsDark(false)
-      } else {
-        const v = localStorage.getItem(STORAGE_KEY)
-        if (v === "dark") setIsDark(true)
-        else setIsDark(false)
-      }
-    } catch {
-      /* noop */
-    }
-    setMounted(true)
+      if (localStorage.getItem(THEME_KEY) === "dark") applyTheme("dark")
+    } catch {}
   }, [])
-
-  useEffect(() => {
-    if (!mounted) return
-    const el = document.documentElement
-    if (isDark) {
-      el.classList.add("dark")
-      try {
-        localStorage.setItem(STORAGE_KEY, "dark")
-      } catch {}
-      document.cookie = `${COOKIE_KEY}=dark; path=/; max-age=${COOKIE_MAX_AGE}; samesite=lax`
-    } else {
-      el.classList.remove("dark")
-      try {
-        localStorage.setItem(STORAGE_KEY, "light")
-      } catch {}
-      document.cookie = `${COOKIE_KEY}=light; path=/; max-age=${COOKIE_MAX_AGE}; samesite=lax`
-    }
-  }, [isDark, mounted])
 
   return (
     <button
-      aria-pressed={mounted ? isDark : false}
+      aria-pressed={isDark}
       aria-label="Toggle theme"
       title="Toggle theme"
-      onClick={() => setIsDark((s) => !s)}
-      suppressHydrationWarning
+      onClick={() => applyTheme(isDark ? "light" : "dark")}
       className="bg-primary/5 hover:bg-primary/20 dark:hover:bg-primary/10 dark:bg-background-dark/50 flex h-10 w-10 items-center justify-center rounded-full border border-slate-400/40 text-slate-700 transition-colors dark:text-slate-200"
     >
-      {mounted && isDark ? <Sun size={16} /> : <Moon size={16} />}
+      {isDark ? <Sun size={16} /> : <Moon size={16} />}
     </button>
   )
 }

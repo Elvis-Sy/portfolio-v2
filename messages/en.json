@@ -39,12 +39,22 @@
     "items": [
       {
         "id": "student",
-        "title": "Master's Student",
+        "title": "Master's in Computer Science",
         "company": "National School of Computer Science",
-        "date": "2025 - Present",
+        "date": "2026",
         "bullets": [
-          "Deepening advanced software architectures and distributed systems.",
-          "Academic projects focused on performance and scalable application design."
+          "Earned a Master's in Computer Science in the \"Software Engineering and Information Systems\" track.",
+          "Deepened advanced software architectures and distributed systems through academic projects focused on performance and scalable applications."
+        ]
+      },
+      {
+        "id": "stage3",
+        "title": "Web Developer Intern",
+        "company": "ILON'ALA",
+        "date": "June - Oct 2026",
+        "bullets": [
+          "Designed and built Vokatrao, a multi-tenant SaaS for farm and livestock management (Next.js, TypeScript, PostgreSQL).",
+          "Per-farm data isolation (Row-Level Security) and role-based access control."
         ]
       },
       {
@@ -61,9 +71,9 @@
         "id": "bachelor",
         "title": "Bachelor's in Computer Science",
         "company": "National School of Computer Science",
-        "date": "2025",
+        "date": "2024",
         "bullets": [
-          "Earned a Bachelor's in Computer Science in the \"Software Engineering and Databases\" track.",
+          "Earned a Bachelor's in Computer Science in the \"Software Engineering and Information Systems\" track.",
           "Built strong foundations in algorithms, data structures, and software engineering."
         ]
       },
@@ -160,6 +170,10 @@
     "linkLabel": "View details",
     "moreLabel": "more",
     "projects": {
+      "vokatrao": {
+        "title": "Vokatrao",
+        "desc": "SaaS to get started in farming and track your farm, even from afar"
+      },
       "flotmax": {
         "title": "FlotMax",
         "desc": "An app to help with maximum flow problems"
@@ -224,6 +238,48 @@
       "statsTitle": "Measurable results"
     },
     "projects": {
+      "vokatrao": {
+        "summary": "An online logbook for farms in Madagascar: it guides people starting out in livestock or crops, then lets them track their farm day to day, on site or from afar.",
+        "challenge": "Starting a farm with no experience often means getting the budget wrong. And for the diaspora or city dwellers who invest in a farm, there is no way to know what happens on the ground or whether it makes money.",
+        "challengePoints": [
+          "Give beginners reliable benchmarks (cycle length, breed or variety, housing, budget) before they even sign up.",
+          "Let owners who live far away follow every expense, loss and harvest remotely.",
+          "Stay simple to use, even on a weak connection, for a team where everyone records their part."
+        ],
+        "solution": "A three-step platform: production guides reviewed by agronomists, a simulation to cost out the project, then an app where users log what happens and the stock, expenses and margin are computed automatically.",
+        "solutionHighlight": "From the first costed project to daily tracking, owners know at any time whether their farm makes money, even thousands of kilometres away.",
+        "features": [
+          {
+            "title": "Beginner guides",
+            "desc": "Guides per production (broilers, laying hens, tomatoes...) checked by agronomists, available without an account."
+          },
+          {
+            "title": "Project simulation",
+            "desc": "Pick a production and its size to estimate the starting budget."
+          },
+          {
+            "title": "Remote tracking",
+            "desc": "Log for each batch, stock with low-stock alerts, expenses, sales and margin per batch."
+          },
+          {
+            "title": "Teamwork",
+            "desc": "Each farm has its own closed space, with roles to decide who sees what."
+          }
+        ],
+        "stats": [
+          {
+            "value": "4",
+            "label": "Supported activities"
+          },
+          {
+            "value": "7 days",
+            "label": "Free trial"
+          }
+        ],
+        "timeline": "5 months",
+        "role": "Full-stack developer",
+        "industry": "Agribusiness"
+      },
       "flotmax": {
         "summary": "Educational platform to solve, simulate, and visualize maximum flow problems with a simple and fast interface.",
         "challenge": "We were asked to program the process and calculation steps to solve a maximum flow problem in order to facilitate verification on paper.",
