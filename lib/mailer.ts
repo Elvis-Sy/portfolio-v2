@@ -45,7 +45,7 @@ const sendContactMail = async ({ name, email, message }: MailPayload) => {
       message,
       subject: "Demande de contact depuis le portfolio",
     },
-    { publicKey },
+    { publicKey }
   )
 }
 

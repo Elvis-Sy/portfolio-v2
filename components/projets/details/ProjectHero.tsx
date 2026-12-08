@@ -1,6 +1,8 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Code2, ExternalLink } from "lucide-react"
+import { Building2, Code2, ExternalLink } from "lucide-react"
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal"
+import SplitWords from "@/components/motion/SplitWords"
 
 type Props = {
   badgeLabel: string
@@ -10,10 +12,12 @@ type Props = {
   image: string
   gradient: [string, string]
   liveUrl: string
-  sourceUrl: string
+  sourceUrl?: string
   liveLabel: string
   sourceLabel: string
   techLabel: string
+  companyBadge?: string
+  credit?: string
 }
 
 const ProjectHero = ({
@@ -28,6 +32,8 @@ const ProjectHero = ({
   liveLabel,
   sourceLabel,
   techLabel,
+  companyBadge,
+  credit,
 }: Props) => {
   const words = title.split(" ")
   const highlighted = words.pop() ?? ""
@@ -36,48 +42,78 @@ const ProjectHero = ({
   return (
     <section className="pattern-section bg-white/50 dark:border-slate-800 dark:bg-slate-900/50">
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 py-20 lg:grid-cols-2">
-        <div className="order-2 space-y-8 lg:order-1">
+        <RevealGroup
+          onMount
+          stagger={0.12}
+          delay={0.15}
+          className="order-2 space-y-8 lg:order-1"
+        >
           <div className="space-y-4">
-            <div className="text-primary bg-primary/10 border-primary/20 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold tracking-widest uppercase">
-              {badgeLabel}
-            </div>
+            <RevealItem distance={16} blur className="flex flex-wrap gap-2">
+              <div className="text-primary bg-primary/10 border-primary/20 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold tracking-widest uppercase">
+                {badgeLabel}
+              </div>
+              {companyBadge && (
+                <div className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-bold tracking-widest text-slate-700 uppercase dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                  <Building2 size={14} />
+                  {companyBadge}
+                </div>
+              )}
+            </RevealItem>
 
             <h1 className="text-foreground-light dark:text-foreground-dark text-5xl leading-tight font-black md:text-7xl">
-              {prefix}{" "}
-              <span
-                className="bg-clip-text text-transparent"
-                style={{
+              {prefix && <SplitWords onMount delay={0.25} text={prefix} />}{" "}
+              <SplitWords
+                onMount
+                delay={0.4}
+                text={highlighted}
+                wordClassName="bg-clip-text text-transparent"
+                wordStyle={{
                   backgroundImage: `linear-gradient(90deg, ${gradient[0]}, ${gradient[1]})`,
                 }}
-              >
-                {highlighted}
-              </span>
+              />
             </h1>
 
-            <p className="text-foreground-light/80 dark:text-foreground-dark/70 max-w-xl text-lg leading-relaxed">
-              {summary}
-            </p>
+            <RevealItem>
+              <p className="text-foreground-light/80 dark:text-foreground-dark/70 max-w-xl text-lg leading-relaxed">
+                {summary}
+              </p>
+            </RevealItem>
+
+            {credit && (
+              <RevealItem>
+                <p className="border-primary text-foreground-light/80 dark:text-foreground-dark/70 bg-primary/5 max-w-xl rounded-r-lg border-l-4 px-4 py-3 text-sm leading-relaxed">
+                  {credit}
+                </p>
+              </RevealItem>
+            )}
           </div>
 
-          <div className="flex flex-wrap gap-4">
+          <RevealItem className="flex flex-wrap gap-4">
             <Link
               href={liveUrl}
-              className="bg-primary shadow-primary/20 inline-flex items-center gap-2 rounded-xl px-6 py-3 font-bold text-white shadow-lg transition-all hover:brightness-110"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-shine bg-primary shadow-primary/20 inline-flex items-center gap-2 rounded-xl px-6 py-3 font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:brightness-110"
             >
               {liveLabel}
               <ExternalLink size={16} />
             </Link>
 
-            <Link
-              href={sourceUrl}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 font-bold text-slate-900 transition-all hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700"
-            >
-              {sourceLabel}
-              <Code2 size={16} />
-            </Link>
-          </div>
+            {sourceUrl && (
+              <Link
+                href={sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 font-bold text-slate-900 transition-all hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700"
+              >
+                {sourceLabel}
+                <Code2 size={16} />
+              </Link>
+            )}
+          </RevealItem>
 
-          <div className="space-y-4 pt-4">
+          <RevealItem className="space-y-4 pt-4">
             <h3 className="text-foreground-light/60 dark:text-foreground-dark/60 text-sm font-bold tracking-widest uppercase">
               {techLabel}
             </h3>
@@ -91,24 +127,30 @@ const ProjectHero = ({
                 </span>
               ))}
             </div>
-          </div>
-        </div>
+          </RevealItem>
+        </RevealGroup>
 
-        <div className="order-1 lg:order-2">
+        <Reveal
+          direction="right"
+          distance={60}
+          scale={0.94}
+          duration={1}
+          className="order-1 lg:order-2"
+        >
           <div className="relative">
             <div className="bg-primary absolute inset-0 rounded-full opacity-10 blur-[120px]"></div>
-              <div className="overflow-hidden rounded-xl border border-slate-800/80 bg-background-dark/80 p-2">
-                <Image
-                  src={image}
-                  alt={title}
-                  width={1280}
-                  height={800}
-                  className="h-full w-full object-contain rounded-lg"
-                  priority
-                />
-              </div>
+            <div className="bg-background-dark/80 overflow-hidden rounded-xl border border-slate-800/80 p-2">
+              <Image
+                src={image}
+                alt={title}
+                width={1280}
+                height={800}
+                className="h-full w-full rounded-lg object-contain"
+                priority
+              />
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
 
       <div className="from-background-light dark:from-background-dark absolute right-0 bottom-0 left-0 h-32 bg-linear-to-t to-transparent"></div>

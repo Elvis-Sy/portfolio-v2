@@ -21,9 +21,10 @@ const Input = ({
 }: InputProps) => {
   const inputId = props.id ?? props.name
   const errorId = inputId ? `${inputId}-error` : undefined
-  const cls = `${baseClass} ${error ? "border-red-500 focus:border-red-400 focus:ring-red-400" : ""} ${
-    className ?? ""
-  }`.trim()
+  const cls =
+    `${baseClass} ${error ? "border-red-500 focus:border-red-400 focus:ring-red-400" : ""} ${
+      className ?? ""
+    }`.trim()
   return (
     <div className="space-y-2">
       {label && (
@@ -37,7 +38,7 @@ const Input = ({
 
       {textarea ? (
         <textarea
-          {...(props as any)}
+          {...(props as React.TextareaHTMLAttributes<HTMLTextAreaElement>)}
           rows={rows}
           className={cls}
           aria-invalid={error ? "true" : undefined}
@@ -55,7 +56,11 @@ const Input = ({
       )}
 
       {error && (
-        <p className="text-xs font-semibold text-red-400" id={errorId} role="alert">
+        <p
+          className="text-xs font-semibold text-red-400"
+          id={errorId}
+          role="alert"
+        >
           {error}
         </p>
       )}

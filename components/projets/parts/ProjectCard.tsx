@@ -11,8 +11,9 @@ type Project = {
   title: string
   tags: string[]
   desc: string
-  gradient?: [string, string]
-  href?: string
+  image: string
+  gradient: [string, string]
+  href: string
 }
 
 type Props = {
@@ -78,7 +79,7 @@ const ProjectCard = React.memo(({ project, linkLabel, moreLabel }: Props) => {
       <div
         className="relative flex h-100 w-full max-w-148 flex-col justify-end rounded-3xl p-8"
         style={{
-          background: `linear-gradient(120deg, ${project.gradient?.[0]}, ${project.gradient?.[1]})`,
+          background: `linear-gradient(120deg, ${project.gradient[0]}, ${project.gradient[1]})`,
         }}
       >
         <Image
@@ -89,11 +90,11 @@ const ProjectCard = React.memo(({ project, linkLabel, moreLabel }: Props) => {
         />
 
         <Image
-          src={`/projects/${project.id}.png`}
+          src={project.image}
           alt={project.title}
           width={500}
           height={300}
-          className="absolute top-8 -right-4 rounded-xl shadow-2xl"
+          className="absolute top-8 -right-4 rounded-xl shadow-2xl transition-[scale,translate] duration-700 ease-out group-hover:-translate-y-2 group-hover:scale-105"
           style={{
             transform: "rotate(-18deg) translateZ(50px)",
             objectFit: "contain",
@@ -123,7 +124,7 @@ const ProjectCard = React.memo(({ project, linkLabel, moreLabel }: Props) => {
               {hiddenCount > 0 && (
                 <span
                   title={hiddenTagsLabel}
-                  className="border-primary cursor-pointer flex max-w-full items-center gap-2 rounded-full border-2 bg-slate-900/70 px-3 py-1.5 font-medium text-primary"
+                  className="border-primary text-primary flex max-w-full cursor-pointer items-center gap-2 rounded-full border-2 bg-slate-900/70 px-3 py-1.5 font-medium"
                 >
                   +{hiddenCount} {moreLabel}
                 </span>
@@ -139,7 +140,7 @@ const ProjectCard = React.memo(({ project, linkLabel, moreLabel }: Props) => {
             </p>
 
             <Link
-              href={project.href ?? "#"}
+              href={project.href}
               className="text-primary inline-flex items-center gap-2 font-bold hover:underline"
             >
               {linkLabel}

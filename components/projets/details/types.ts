@@ -19,6 +19,8 @@ export type ProjectDetailsContent = {
   timeline: string
   role: string
   industry: string
+  company?: string
+  credit?: string
 }
 
 export type ProjectDetailMeta = {
@@ -26,7 +28,7 @@ export type ProjectDetailMeta = {
   image: string
   gradient: [string, string]
   liveUrl: string
-  sourceUrl: string
+  sourceUrl?: string
   stack: {
     frontend?: string[]
     backend?: string[]
