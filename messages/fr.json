@@ -1,4 +1,10 @@
 {
+  "Metadata": {
+    "title": "Elvis Sylvano | Développeur fullstack orienté backend",
+    "description": "Développeur fullstack orienté backend basé à Antananarivo : API sécurisées, Next.js, NestJS, PostgreSQL et DevOps. Découvrez mes projets et mon parcours.",
+    "jobTitle": "Développeur fullstack orienté backend",
+    "ogTagline": "API sécurisées · Next.js · NestJS · PostgreSQL · DevOps"
+  },
   "Hero": {
     "status": "Disponible pour nouveaux projets",
     "titlePrefix": "Transformer la",
