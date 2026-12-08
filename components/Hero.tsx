@@ -2,7 +2,7 @@
 
 import { useRef } from "react"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, BadgeCheck } from "lucide-react"
 import Typewriter from "typewriter-effect"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
@@ -38,11 +38,11 @@ const Hero = () => {
       className="pattern-section spotlight relative flex min-h-screen items-center overflow-hidden py-24 pt-20"
       id="home"
     >
-      <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-2">
+      <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2">
         {/* LEFT */}
         <m.div
           style={{ y: contentY, opacity: contentOpacity }}
-          className="order-2 md:order-1"
+          className="order-2 lg:order-1"
         >
           <RevealGroup
             onMount
@@ -117,10 +117,10 @@ const Hero = () => {
         </m.div>
 
         {/* RIGHT IMAGE */}
-        <div className="relative order-1 md:order-2">
+        <div className="relative order-1 lg:order-2">
           <m.div
             style={{ y: imageY }}
-            className="relative mx-auto aspect-square w-full max-w-md"
+            className="relative mx-auto aspect-square w-full max-w-72 sm:max-w-sm lg:max-w-md"
           >
             <m.div
               initial={{ opacity: 0, rotate: 0, scale: 0.8 }}
@@ -144,7 +144,8 @@ const Hero = () => {
               <Image
                 alt={t("altPortrait")}
                 fill
-                className="object-cover transition-all duration-700 hover:grayscale md:grayscale-0"
+                sizes="(max-width: 639px) 288px, (max-width: 1023px) 384px, 448px"
+                className="object-cover"
                 src="/me/profile.png"
                 priority
               />
@@ -164,9 +165,7 @@ const Hero = () => {
             >
               <div className="flex items-center gap-4">
                 <div className="bg-primary/10 text-primary rounded-lg p-2">
-                  <span className="material-symbols-outlined">
-                    {t("verified")}
-                  </span>
+                  <BadgeCheck />
                 </div>
                 <div>
                   <p className="text-xs font-medium text-slate-500">

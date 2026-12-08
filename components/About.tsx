@@ -35,7 +35,7 @@ const About = () => {
 
   return (
     <section
-      className="bg-background-light dark:bg-background-dark py-24"
+      className="bg-background-light dark:bg-background-dark overflow-x-clip py-24"
       id="about"
     >
       <div className="mx-auto max-w-7xl px-6">

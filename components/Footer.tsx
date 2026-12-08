@@ -1,6 +1,6 @@
 "use client"
 
-import { Terminal } from "lucide-react"
+import Logo from "./ui/Logo"
 import { useTranslations } from "next-intl"
 import { Reveal } from "./motion/Reveal"
 
@@ -15,14 +15,7 @@ const Footer = () => {
         viewport={{ once: true, amount: 0 }}
         className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 md:flex-row"
       >
-        <div className="flex items-center gap-2">
-          <div className="bg-primary flex size-6 items-center justify-center rounded text-white">
-            <Terminal />
-          </div>
-          <span className="text-foreground-light dark:text-foreground-dark font-bold tracking-tight uppercase">
-            ES
-          </span>
-        </div>
+        <Logo className="text-primary h-5 w-auto" />
         <p className="text-foreground-light/80 dark:text-foreground-dark/80 text-sm">
           {t("copyright", { year })}
         </p>
