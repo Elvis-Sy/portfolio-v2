@@ -1,9 +1,10 @@
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
-import { getMessages } from "next-intl/server"
+import { getMessages, getTranslations } from "next-intl/server"
 import { notFound } from "next/navigation"
 import { cookies } from "next/headers"
 import { locales } from "@/i18n/request"
+import { OG_LOCALES, SITE_NAME, SITE_URL, localizedAlternates } from "@/lib/seo"
 import LocaleProvider from "@/components/LocaleProvider"
 import RestoreScroll from "@/components/RestoreScroll"
 import Toast from "@/components/ui/Toast"
@@ -60,18 +61,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Not Found" }
   }
 
+  const t = await getTranslations({ locale, namespace: "Metadata" })
+  const title = t("title")
+  const description = t("description")
+
   return {
-    title: "ES Portfolio",
-    description:
-      locale === "fr"
-        ? "Mon site portfolio personnel construit avec Next.js et Tailwind CSS."
-        : "My personal portfolio website built with Next.js and Tailwind CSS.",
-    alternates: {
-      canonical: `https://elvissy.vercel.app/${locale}`,
-      languages: {
-        en: "https://elvissy.vercel.app/en",
-        fr: "https://elvissy.vercel.app/fr",
-      },
+    metadataBase: new URL(SITE_URL),
+    title: { default: title, template: `%s | ${SITE_NAME}` },
+    description,
+    authors: [{ name: SITE_NAME, url: SITE_URL }],
+    alternates: localizedAlternates(locale),
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      title,
+      description,
+      url: `/${locale}`,
+      locale: OG_LOCALES[locale],
+      alternateLocale: locales
+        .filter((l) => l !== locale)
+        .map((l) => OG_LOCALES[l]),
     },
+    twitter: { card: "summary_large_image", title, description },
+    // Renseigner GOOGLE_SITE_VERIFICATION sur Vercel pour valider Search Console
+    verification: process.env.GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+      : undefined,
   }
 }

@@ -15,6 +15,8 @@ import {
 import type { ProjectDetailsContent } from "@/components/projets/details/types"
 import { Reveal } from "@/components/motion/Reveal"
 import { cn } from "@/lib/cn"
+import { OG_LOCALES, SITE_NAME, localizedAlternates } from "@/lib/seo"
+import type { Metadata } from "next"
 
 type Props = {
   params: Promise<{ locale: string; projectId: string }>
@@ -63,6 +65,33 @@ const ProjectNavCard = ({
       </Link>
     </Reveal>
   )
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale, projectId } = await params
+  if (!PROJECT_DETAIL_META[projectId]) return {}
+
+  const tProjects = await getTranslations({ locale, namespace: "Projets" })
+  const t = await getTranslations({ locale, namespace: "ProjectDetails" })
+  const title = tProjects(`projects.${projectId}.title`)
+  const description = t(`projects.${projectId}.summary`)
+  const path = `/projects/${projectId}`
+  const fullTitle = `${title} | ${SITE_NAME}`
+
+  return {
+    title,
+    description,
+    alternates: localizedAlternates(locale, path),
+    openGraph: {
+      type: "article",
+      siteName: SITE_NAME,
+      title: fullTitle,
+      description,
+      url: `/${locale}${path}`,
+      locale: OG_LOCALES[locale],
+    },
+    twitter: { card: "summary_large_image", title: fullTitle, description },
+  }
 }
 
 export default async function ProjectDetailsPage({ params }: Props) {
