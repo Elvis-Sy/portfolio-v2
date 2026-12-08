@@ -94,7 +94,7 @@ const ProjectCard = React.memo(({ project, linkLabel, moreLabel }: Props) => {
           alt={project.title}
           width={500}
           height={300}
-          className="absolute top-8 -right-4 rounded-xl shadow-2xl"
+          className="absolute top-8 -right-4 rounded-xl shadow-2xl transition-[scale,translate] duration-700 ease-out group-hover:-translate-y-2 group-hover:scale-105"
           style={{
             transform: "rotate(-18deg) translateZ(50px)",
             objectFit: "contain",
@@ -124,7 +124,7 @@ const ProjectCard = React.memo(({ project, linkLabel, moreLabel }: Props) => {
               {hiddenCount > 0 && (
                 <span
                   title={hiddenTagsLabel}
-                  className="border-primary cursor-pointer flex max-w-full items-center gap-2 rounded-full border-2 bg-slate-900/70 px-3 py-1.5 font-medium text-primary"
+                  className="border-primary text-primary flex max-w-full cursor-pointer items-center gap-2 rounded-full border-2 bg-slate-900/70 px-3 py-1.5 font-medium"
                 >
                   +{hiddenCount} {moreLabel}
                 </span>

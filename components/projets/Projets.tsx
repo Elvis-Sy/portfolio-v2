@@ -12,6 +12,11 @@ import {
   PROJECT_ORDER,
   getProjectStackAll,
 } from "./details/projectDetails.data"
+import { Reveal, RevealGroup, RevealItem } from "../motion/Reveal"
+import SplitWords from "../motion/SplitWords"
+
+const NAV_BUTTON =
+  "group hover:border-primary hover:text-primary flex size-12 items-center justify-center rounded-full border border-slate-300 dark:border-slate-700 dark:hover:bg-slate-100/10"
 
 const baseProjects = PROJECT_ORDER.map((id) => {
   const { gradient, image } = PROJECT_DETAIL_META[id]
@@ -64,50 +69,54 @@ const Projets = () => {
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="space-y-4">
-            <h2 className="text-primary text-sm font-bold tracking-widest uppercase">
-              {t("sectionLabel")}
-            </h2>
+            <Reveal distance={16}>
+              <h2 className="text-primary text-sm font-bold tracking-widest uppercase">
+                {t("sectionLabel")}
+              </h2>
+            </Reveal>
             <h3 className="text-foreground-light/90 dark:text-foreground-dark/90 text-3xl font-black md:text-5xl">
-              {t("sectionTitle")}
+              <SplitWords text={t("sectionTitle")} delay={0.1} />
             </h3>
           </div>
 
-          <div className="flex gap-4">
+          <Reveal direction="left" delay={0.2} className="flex gap-4">
             <Button
               aria-label={t("prevAria")}
               variant="ghost"
               onClick={scrollPrev}
-              className="flex size-12 items-center justify-center rounded-full border border-slate-300 dark:border-slate-700 dark:hover:bg-slate-100/50 dark:hover:text-slate-200"
+              className={NAV_BUTTON}
             >
-              <ChevronLeft />
+              <ChevronLeft className="transition-transform group-hover:-translate-x-0.5" />
             </Button>
 
             <Button
               aria-label={t("nextAria")}
               variant="ghost"
               onClick={scrollNext}
-              className="flex size-12 items-center justify-center rounded-full border border-slate-300 dark:border-slate-700 dark:hover:bg-slate-100/50 dark:hover:text-slate-200"
+              className={NAV_BUTTON}
             >
-              <ChevronRight />
+              <ChevronRight className="transition-transform group-hover:translate-x-0.5" />
             </Button>
-          </div>
+          </Reveal>
         </div>
 
         <div className="overflow-hidden active:cursor-grabbing" ref={emblaRef}>
-          <div className="flex">
+          <RevealGroup className="flex" stagger={0.12}>
             {projects.map((project) => (
               <div
                 key={project.id}
                 className="min-w-0 flex-[0_0_100%] px-4 md:flex-[0_0_33.333%]"
               >
-                <ProjectCard
-                  project={project}
-                  linkLabel={t("linkLabel")}
-                  moreLabel={t("moreLabel")}
-                />
+                <RevealItem distance={60}>
+                  <ProjectCard
+                    project={project}
+                    linkLabel={t("linkLabel")}
+                    moreLabel={t("moreLabel")}
+                  />
+                </RevealItem>
               </div>
             ))}
-          </div>
+          </RevealGroup>
         </div>
       </div>
     </section>

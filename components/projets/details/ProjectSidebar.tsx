@@ -25,8 +25,8 @@ const ProjectSidebar = ({
   const hasStack = frontendStack.length > 0 || backendStack.length > 0
 
   return (
-    <aside className="space-y-8">
-      <div className="rounded-3xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-24">
+    <aside className="h-full space-y-8">
+      <div className="rounded-3xl border border-slate-200 bg-white p-8 lg:sticky lg:top-24 dark:border-slate-800 dark:bg-slate-900">
         {hasStack && (
           <div className="mb-8 space-y-4">
             {frontendStack.length > 0 && (
@@ -34,7 +34,7 @@ const ProjectSidebar = ({
                 <p className="text-foreground-light/60 dark:text-foreground-dark/60 text-xs font-bold tracking-widest uppercase">
                   Frontend
                 </p>
-                <div className="flex flex-wrap gap-2 text-foreground-light dark:text-foreground-dark">
+                <div className="text-foreground-light dark:text-foreground-dark flex flex-wrap gap-2">
                   {frontendStack.map((item) => (
                     <span
                       key={item}
@@ -53,7 +53,7 @@ const ProjectSidebar = ({
                 <p className="text-foreground-light/60 dark:text-foreground-dark/60 mt-6 text-xs font-bold tracking-widest uppercase">
                   Backend & Infrastructure
                 </p>
-                <div className="flex flex-wrap gap-2 text-foreground-light dark:text-foreground-dark">
+                <div className="text-foreground-light dark:text-foreground-dark flex flex-wrap gap-2">
                   {backendStack.map((item) => (
                     <span
                       key={item}
@@ -100,7 +100,7 @@ const ProjectSidebar = ({
 
         <Link
           href={ctaHref}
-          className="bg-primary mt-8 inline-flex w-full items-center justify-center rounded-xl px-6 py-4 text-center font-bold text-white transition-all hover:brightness-110"
+          className="btn-shine bg-primary mt-8 inline-flex w-full items-center justify-center rounded-xl px-6 py-4 text-center font-bold text-white transition-all hover:-translate-y-0.5 hover:brightness-110"
         >
           {ctaLabel}
         </Link>
