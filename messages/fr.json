@@ -4,7 +4,11 @@
     "titlePrefix": "Transformer la",
     "titleHighlight": "technologie",
     "titleSuffix": "en solutions efficaces",
-    "typewriter": ["Développeur web Full-Stack", "Ingénieur Informatique", "Ingénieur DevOps Junior"],
+    "typewriter": [
+      "Développeur web Full-Stack",
+      "Ingénieur Informatique",
+      "Ingénieur DevOps Junior"
+    ],
     "projectsButton": "Voir mes projets",
     "contactButton": "Contactez-moi",
     "experienceLabel": "Expérience",
@@ -172,7 +176,7 @@
     "projects": {
       "vokatrao": {
         "title": "Vokatrao",
-        "desc": "SaaS pour se lancer dans l'agriculture et suivre son exploitation, même de loin"
+        "desc": "SaaS de l'entreprise ILON'ALA pour se lancer dans l'agriculture et suivre son exploitation, même de loin"
       },
       "flotmax": {
         "title": "FlotMax",
@@ -205,6 +209,7 @@
     "placeholderFullName": "John Doe",
     "placeholderEmail": "john@example.com",
     "placeholderMessage": "Comment puis-je vous aider ?",
+    "prefillVariant": "Bonjour Elvis, je suis intéressé(e) par une solution similaire au projet {project}, adaptée à mon activité. Pourriez-vous me recontacter pour en discuter ?",
     "submitButton": "Envoyer",
     "submitButtonLoading": "Envoi...",
     "errorRequired": "Ce champ est requis.",
@@ -232,6 +237,9 @@
       "industryLabel": "Secteur",
       "ctaLabel": "Demander une variante",
       "nextProjectLabel": "Projet suivant",
+      "prevProjectLabel": "Projet précédent",
+      "companyLabel": "Entreprise",
+      "projectBy": "Projet de {company}",
       "solutionLabel": "02. Solution",
       "statsSectionLabel": "03. Impact & Resultats",
       "featuresSectionLabel": "04. Fonctionnalités",
@@ -239,6 +247,8 @@
     },
     "projects": {
       "vokatrao": {
+        "company": "ILON'ALA",
+        "credit": "Vokatrao est un produit de l'entreprise ILON'ALA, qui en détient les droits. J'ai participé à sa conception et à son développement en tant que stagiaire développeur full-stack.",
         "summary": "Le carnet de bord en ligne d'une exploitation agricole à Madagascar : il guide ceux qui débutent dans l'élevage ou les cultures, puis permet de suivre son exploitation au quotidien, sur place ou de loin.",
         "challenge": "Se lancer dans l'agriculture sans expérience, c'est souvent se tromper de budget. Et pour la diaspora ou les citadins qui investissent dans une exploitation, impossible de savoir ce qui se passe sur le terrain ni si elle gagne de l'argent.",
         "challengePoints": [
@@ -277,7 +287,7 @@
           }
         ],
         "timeline": "5 mois",
-        "role": "Développeur full-stack",
+        "role": "Stagiaire développeur",
         "industry": "Agribusiness"
       },
       "flotmax": {

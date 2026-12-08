@@ -1,6 +1,7 @@
 "use client"
 
 import {
+  useEffect,
   useState,
   type ChangeEvent,
   type FocusEvent,
@@ -24,6 +25,7 @@ type FormState = {
 
 const Contact = () => {
   const t = useTranslations("Contact")
+  const tProjects = useTranslations("Projets")
   const [form, setForm] = useState<FormState>({
     fullName: "",
     email: "",
@@ -37,6 +39,27 @@ const Contact = () => {
   >({})
   const [submitted, setSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  // Pré-remplit le message quand on arrive via « Demander une variante » (?variant=<projectId>)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const variantId = params.get("variant")
+    if (!variantId) return
+
+    const titleKey = `projects.${variantId}.title`
+    if (tProjects.has(titleKey)) {
+      const message = t("prefillVariant", { project: tProjects(titleKey) })
+      setForm((prev) => (prev.message ? prev : { ...prev, message }))
+    }
+
+    params.delete("variant")
+    const query = params.toString()
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`
+    )
+  }, [t, tProjects])
 
   const validate = (values: FormState) => {
     const next: Partial<Record<keyof FormState, string>> = {}
@@ -164,7 +187,7 @@ const Contact = () => {
                       {t("locationLabel")}
                     </p>
                     <p className="text-lg font-semibold">
-                      Fianarantsoa, Madagascar
+                      Antananarivo, Madagascar
                     </p>
                   </div>
                 </div>

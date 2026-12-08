@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { cn } from "@/lib/cn"
 import type { ProjectDetailsContent, ProjectDetailMeta } from "./types"
 
 type Props = {
@@ -7,6 +8,7 @@ type Props = {
   timelineLabel: string
   roleLabel: string
   industryLabel: string
+  companyLabel: string
   ctaLabel: string
   ctaHref: string
 }
@@ -17,12 +19,22 @@ const ProjectSidebar = ({
   timelineLabel,
   roleLabel,
   industryLabel,
+  companyLabel,
   ctaLabel,
   ctaHref,
 }: Props) => {
   const frontendStack = meta.stack.frontend ?? []
   const backendStack = meta.stack.backend ?? []
   const hasStack = frontendStack.length > 0 || backendStack.length > 0
+
+  const infoRows = [
+    ...(content.company
+      ? [{ label: companyLabel, value: content.company, highlight: true }]
+      : []),
+    { label: timelineLabel, value: content.timeline },
+    { label: roleLabel, value: content.role },
+    { label: industryLabel, value: content.industry },
+  ]
 
   return (
     <aside className="h-full space-y-8">
@@ -70,32 +82,26 @@ const ProjectSidebar = ({
         )}
 
         <div className="space-y-4">
-          <div className="flex items-center justify-between gap-3">
-            <span className="text-foreground-light/65 dark:text-foreground-dark/60 text-sm font-medium">
-              {timelineLabel}
-            </span>
-            <span className="text-foreground-light dark:text-foreground-dark text-sm font-bold">
-              {content.timeline}
-            </span>
-          </div>
-
-          <div className="flex items-center justify-between gap-3">
-            <span className="text-foreground-light/65 dark:text-foreground-dark/60 text-sm font-medium">
-              {roleLabel}
-            </span>
-            <span className="text-foreground-light dark:text-foreground-dark text-sm font-bold">
-              {content.role}
-            </span>
-          </div>
-
-          <div className="flex items-center justify-between gap-3">
-            <span className="text-foreground-light/65 dark:text-foreground-dark/60 text-sm font-medium">
-              {industryLabel}
-            </span>
-            <span className="text-foreground-light dark:text-foreground-dark text-sm font-bold">
-              {content.industry}
-            </span>
-          </div>
+          {infoRows.map(({ label, value, highlight }) => (
+            <div
+              key={label}
+              className="flex items-center justify-between gap-3"
+            >
+              <span className="text-foreground-light/65 dark:text-foreground-dark/60 text-sm font-medium">
+                {label}
+              </span>
+              <span
+                className={cn(
+                  "text-sm font-bold",
+                  highlight
+                    ? "text-primary"
+                    : "text-foreground-light dark:text-foreground-dark"
+                )}
+              >
+                {value}
+              </span>
+            </div>
+          ))}
         </div>
 
         <Link

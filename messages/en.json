@@ -4,7 +4,11 @@
     "titlePrefix": "Transform",
     "titleHighlight": "technology",
     "titleSuffix": "into effective solutions",
-    "typewriter": ["Full-Stack Web Developer", "Computer Engineer", "Junior DevOps Engineer"],
+    "typewriter": [
+      "Full-Stack Web Developer",
+      "Computer Engineer",
+      "Junior DevOps Engineer"
+    ],
     "projectsButton": "View my projects",
     "contactButton": "Contact me",
     "experienceLabel": "Experience",
@@ -172,7 +176,7 @@
     "projects": {
       "vokatrao": {
         "title": "Vokatrao",
-        "desc": "SaaS to get started in farming and track your farm, even from afar"
+        "desc": "ILON'ALA's SaaS to get started in farming and track your farm, even from afar"
       },
       "flotmax": {
         "title": "FlotMax",
@@ -205,6 +209,7 @@
     "placeholderFullName": "John Doe",
     "placeholderEmail": "john@example.com",
     "placeholderMessage": "How can I help you?",
+    "prefillVariant": "Hi Elvis, I'm interested in a solution similar to the {project} project, tailored to my business. Could you get back to me to discuss it?",
     "submitButton": "Send",
     "submitButtonLoading": "Sending...",
     "errorRequired": "This field is required.",
@@ -232,6 +237,9 @@
       "industryLabel": "Industry",
       "ctaLabel": "Request similar project",
       "nextProjectLabel": "Next project",
+      "prevProjectLabel": "Previous project",
+      "companyLabel": "Company",
+      "projectBy": "A {company} project",
       "solutionLabel": "02. Solution",
       "statsSectionLabel": "03. Impact & Results",
       "featuresSectionLabel": "04. Features",
@@ -239,6 +247,8 @@
     },
     "projects": {
       "vokatrao": {
+        "company": "ILON'ALA",
+        "credit": "Vokatrao is a product of ILON'ALA, which owns all rights to it. I took part in its design and development as a full-stack developer intern.",
         "summary": "An online logbook for farms in Madagascar: it guides people starting out in livestock or crops, then lets them track their farm day to day, on site or from afar.",
         "challenge": "Starting a farm with no experience often means getting the budget wrong. And for the diaspora or city dwellers who invest in a farm, there is no way to know what happens on the ground or whether it makes money.",
         "challengePoints": [
@@ -277,7 +287,7 @@
           }
         ],
         "timeline": "5 months",
-        "role": "Full-stack developer",
+        "role": "Developer intern",
         "industry": "Agribusiness"
       },
       "flotmax": {
