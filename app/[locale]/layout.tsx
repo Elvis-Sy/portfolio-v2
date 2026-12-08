@@ -6,7 +6,9 @@ import { cookies } from "next/headers";
 import { locales } from "@/i18n/request";
 import LocaleProvider from "@/components/LocaleProvider";
 import RestoreScroll from "@/components/RestoreScroll";
-import Toast from "@/components/ui/Toast";
+import Toast from "@/components/ui/Toast"
+import MotionProvider from "@/components/motion/MotionProvider";
+import ScrollProgress from "@/components/motion/ScrollProgress";
 import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 
@@ -31,7 +33,10 @@ export default async function LocaleLayout({ children, params }: Props) {
         <RestoreScroll />
         <LocaleProvider locale={locale} messages={messages}>
           <Toast />
-          {children}
+          <MotionProvider>
+            <ScrollProgress />
+            {children}
+          </MotionProvider>
           <Analytics />
         </LocaleProvider>
       </body>

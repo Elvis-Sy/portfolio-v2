@@ -11,45 +11,143 @@
   --animate-float: float 4s ease-in-out infinite;
   --animate-float-delay: float 5s ease-in-out infinite;
   --animate-float-slow: float 6s ease-in-out infinite;
+  --animate-aurora: aurora 18s ease-in-out infinite;
+  --animate-aurora-reverse: aurora 22s ease-in-out infinite reverse;
+  --animate-spin-slow: spin 8s linear infinite;
 }
 
 @layer components {
   .pattern-section {
-    background-image: 
-      radial-gradient(rgba(16, 185, 129, 0.2) 1px, transparent 1px), 
-      linear-gradient(to right, rgba(16, 185, 129, 0.1) 1px, transparent 1px), 
+    background-image:
+      radial-gradient(rgba(16, 185, 129, 0.2) 1px, transparent 1px),
+      linear-gradient(to right, rgba(16, 185, 129, 0.1) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(16, 185, 129, 0.1) 1px, transparent 1px);
-    background-size: 24px 24px, 48px 48px, 48px 48px;
+    background-size:
+      24px 24px,
+      48px 48px,
+      48px 48px;
     position: relative;
     background-color: var(--color-background-light);
   }
 
   :where(.dark) .pattern-section {
-    background-image: 
-      radial-gradient(rgba(16, 185, 129, 0.1) 1px, transparent 1px), 
-      linear-gradient(to right, rgba(16, 185, 129, 0.08) 1px, transparent 1px), 
+    background-image:
+      radial-gradient(rgba(16, 185, 129, 0.1) 1px, transparent 1px),
+      linear-gradient(to right, rgba(16, 185, 129, 0.08) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
-    background-size: 24px 24px, 48px 48px, 48px 48px;
+    background-size:
+      24px 24px,
+      48px 48px,
+      48px 48px;
     position: relative;
     background-color: var(--color-background-dark);
   }
 }
 
-html, body {
+html,
+body {
   scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: #043323 transparent;
   background-color: var(--color-background-light);
 }
 
-:where(.dark) html, :where(.dark) body {
+:where(.dark) html,
+:where(.dark) body {
   background-color: var(--color-background-dark);
 }
 
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(8%, -6%, 0) scale(1.15);
+  }
+  66% {
+    transform: translate3d(-6%, 5%, 0) scale(0.92);
+  }
+}
+
+@keyframes shine {
+  from {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+/* Light sweep across a button on hover */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  animation: shine 0.9s ease;
+}
+
+/* Radial highlight that follows the pointer (--mx / --my set from JS) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(16, 185, 129, 0.16),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
 }
 
 .toast-base {

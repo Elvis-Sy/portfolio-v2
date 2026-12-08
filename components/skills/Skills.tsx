@@ -3,15 +3,18 @@
 import Expertises from "./parts/Expertises"
 import Proficiencies from "./parts/Proficiencies"
 import { useTranslations } from "next-intl"
+import { Reveal } from "../motion/Reveal"
 
 const Skills = () => {
   const t = useTranslations("Skills")
 
   return (
     <section className="pt-24" id="skills">
-      <h2 className="text-primary text-center mb-6 text-sm font-bold tracking-widest uppercase">
-        {t("sectionTitle")}
-      </h2>
+      <Reveal distance={16}>
+        <h2 className="text-primary mb-6 text-center text-sm font-bold tracking-widest uppercase">
+          {t("sectionTitle")}
+        </h2>
+      </Reveal>
       <Expertises />
       <Proficiencies />
     </section>

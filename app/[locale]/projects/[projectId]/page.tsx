@@ -13,6 +13,7 @@ import {
   getProjectStackPreview,
 } from "@/components/projets/details/projectDetails.data"
 import type { ProjectDetailsContent } from "@/components/projets/details/types"
+import { Reveal } from "@/components/motion/Reveal"
 
 type Props = {
   params: Promise<{ locale: string; projectId: string }>
@@ -74,20 +75,25 @@ export default async function ProjectDetailsPage({ params }: Props) {
             />
           </div>
 
-          <ProjectSidebar
-            meta={projectMeta}
-            content={content}
-            timelineLabel={t("common.timelineLabel")}
-            roleLabel={t("common.roleLabel")}
-            industryLabel={t("common.industryLabel")}
-            ctaLabel={t("common.ctaLabel")}
-            ctaHref={`/${locale}#contact`}
-          />
+          <Reveal direction="right" distance={40} delay={0.2}>
+            <ProjectSidebar
+              meta={projectMeta}
+              content={content}
+              timelineLabel={t("common.timelineLabel")}
+              roleLabel={t("common.roleLabel")}
+              industryLabel={t("common.industryLabel")}
+              ctaLabel={t("common.ctaLabel")}
+              ctaHref={`/${locale}#contact`}
+            />
+          </Reveal>
         </section>
 
         <section className="mx-auto mt-8 max-w-7xl px-6">
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="relative order-1 md:order-2 overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-slate-900">
+            <Reveal
+              direction="left"
+              className="hover:border-primary/50 relative order-1 overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-10 text-center transition-colors md:order-2 dark:border-slate-800 dark:bg-slate-900"
+            >
               <h2 className="text-foreground-light dark:text-foreground-dark text-sm font-bold tracking-widest uppercase">
                 {t("common.nextProjectLabel")}
               </h2>
@@ -100,9 +106,12 @@ export default async function ProjectDetailsPage({ params }: Props) {
                 </span>
                 <ArrowRight className="text-primary transition-transform group-hover:translate-x-2" />
               </Link>
-            </div>
+            </Reveal>
 
-            <div className="relative order-2 md:order-1 overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-slate-900">
+            <Reveal
+              direction="right"
+              className="hover:border-primary/50 relative order-2 overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-10 text-center transition-colors md:order-1 dark:border-slate-800 dark:bg-slate-900"
+            >
               <h2 className="text-foreground-light dark:text-foreground-dark text-sm font-bold tracking-widest uppercase">
                 {t("common.backToPortfolio")}
               </h2>
@@ -112,7 +121,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
               >
                 {t("common.backToPortfolio")}
               </Link>
-            </div>
+            </Reveal>
           </div>
         </section>
       </main>
