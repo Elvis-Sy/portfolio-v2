@@ -51,14 +51,14 @@ const LangageSwitcher = () => {
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="bg-background-light/80 dark:bg-background-dark border border-slate-300 dark:border-slate-700 text-sm font-semibold uppercase px-3 py-1.5 rounded-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/60 flex items-center gap-2"
+        className="bg-background-light/80 dark:bg-background-dark focus:ring-primary/60 flex items-center gap-2 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-semibold uppercase transition-all duration-200 focus:ring-2 focus:outline-none dark:border-slate-700"
       >
         {locale.toUpperCase()}
         <span className="text-xs">▾</span>
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-28 rounded-md border border-slate-200 bg-background-light shadow-lg dark:border-slate-700 dark:bg-background-dark">
+        <div className="bg-background-light dark:bg-background-dark absolute right-0 z-50 mt-2 w-28 rounded-md border border-slate-200 shadow-lg dark:border-slate-700">
           <button
             type="button"
             role="menuitem"

@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Code2, ExternalLink } from "lucide-react"
+import { Building2, Code2, ExternalLink } from "lucide-react"
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal"
 import SplitWords from "@/components/motion/SplitWords"
 
@@ -16,6 +16,8 @@ type Props = {
   liveLabel: string
   sourceLabel: string
   techLabel: string
+  companyBadge?: string
+  credit?: string
 }
 
 const ProjectHero = ({
@@ -30,6 +32,8 @@ const ProjectHero = ({
   liveLabel,
   sourceLabel,
   techLabel,
+  companyBadge,
+  credit,
 }: Props) => {
   const words = title.split(" ")
   const highlighted = words.pop() ?? ""
@@ -45,10 +49,16 @@ const ProjectHero = ({
           className="order-2 space-y-8 lg:order-1"
         >
           <div className="space-y-4">
-            <RevealItem distance={16} blur>
+            <RevealItem distance={16} blur className="flex flex-wrap gap-2">
               <div className="text-primary bg-primary/10 border-primary/20 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold tracking-widest uppercase">
                 {badgeLabel}
               </div>
+              {companyBadge && (
+                <div className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-bold tracking-widest text-slate-700 uppercase dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                  <Building2 size={14} />
+                  {companyBadge}
+                </div>
+              )}
             </RevealItem>
 
             <h1 className="text-foreground-light dark:text-foreground-dark text-5xl leading-tight font-black md:text-7xl">
@@ -69,6 +79,14 @@ const ProjectHero = ({
                 {summary}
               </p>
             </RevealItem>
+
+            {credit && (
+              <RevealItem>
+                <p className="border-primary text-foreground-light/80 dark:text-foreground-dark/70 bg-primary/5 max-w-xl rounded-r-lg border-l-4 px-4 py-3 text-sm leading-relaxed">
+                  {credit}
+                </p>
+              </RevealItem>
+            )}
           </div>
 
           <RevealItem className="flex flex-wrap gap-4">

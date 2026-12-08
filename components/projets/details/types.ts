@@ -19,6 +19,8 @@ export type ProjectDetailsContent = {
   timeline: string
   role: string
   industry: string
+  company?: string
+  credit?: string
 }
 
 export type ProjectDetailMeta = {
