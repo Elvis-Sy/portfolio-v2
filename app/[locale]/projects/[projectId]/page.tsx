@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ArrowLeft, ArrowRight } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 import { notFound } from "next/navigation"
 import Footer from "@/components/Footer"
@@ -9,14 +9,60 @@ import ProjectOverview from "@/components/projets/details/ProjectOverview"
 import ProjectSidebar from "@/components/projets/details/ProjectSidebar"
 import {
   PROJECT_DETAIL_META,
-  getNextProjectId,
+  getAdjacentProjectId,
   getProjectStackPreview,
 } from "@/components/projets/details/projectDetails.data"
 import type { ProjectDetailsContent } from "@/components/projets/details/types"
 import { Reveal } from "@/components/motion/Reveal"
+import { cn } from "@/lib/cn"
 
 type Props = {
   params: Promise<{ locale: string; projectId: string }>
+}
+
+type ProjectNavCardProps = {
+  direction: "left" | "right"
+  label: string
+  href: string
+  title: string
+}
+
+const ProjectNavCard = ({
+  direction,
+  label,
+  href,
+  title,
+}: ProjectNavCardProps) => {
+  const isPrev = direction === "left"
+  const Arrow = isPrev ? ArrowLeft : ArrowRight
+
+  return (
+    <Reveal
+      direction={direction}
+      className="hover:border-primary/50 relative overflow-hidden rounded-4xl border border-slate-200 bg-white p-10 text-center transition-colors dark:border-slate-800 dark:bg-slate-900"
+    >
+      <h2 className="text-foreground-light dark:text-foreground-dark text-sm font-bold tracking-widest uppercase">
+        {label}
+      </h2>
+      <Link
+        href={href}
+        className={cn(
+          "group mt-6 inline-flex items-center gap-3",
+          isPrev && "flex-row-reverse"
+        )}
+      >
+        <span className="text-foreground-light dark:text-foreground-dark group-hover:text-primary text-3xl font-black transition-colors md:text-4xl">
+          {title}
+        </span>
+        <Arrow
+          className={cn(
+            "text-primary transition-transform",
+            isPrev ? "group-hover:-translate-x-2" : "group-hover:translate-x-2"
+          )}
+        />
+      </Link>
+    </Reveal>
+  )
 }
 
 export default async function ProjectDetailsPage({ params }: Props) {
@@ -34,8 +80,8 @@ export default async function ProjectDetailsPage({ params }: Props) {
   const content = t.raw(`projects.${projectId}`) as ProjectDetailsContent
   const tags = getProjectStackPreview(projectId)
 
-  const nextProjectId = getNextProjectId(projectId)
-  const nextTitle = tProjects(`projects.${nextProjectId}.title`)
+  const prevProjectId = getAdjacentProjectId(projectId, -1)
+  const nextProjectId = getAdjacentProjectId(projectId, 1)
 
   return (
     <div className="bg-background-light dark:bg-background-dark min-h-screen">
@@ -57,6 +103,12 @@ export default async function ProjectDetailsPage({ params }: Props) {
           liveLabel={t("common.liveDemo")}
           sourceLabel={t("common.sourceCode")}
           techLabel={t("common.techUsed")}
+          companyBadge={
+            content.company
+              ? t("common.projectBy", { company: content.company })
+              : undefined
+          }
+          credit={content.credit}
         />
 
         <section className="mx-auto grid max-w-7xl gap-16 px-6 py-20 lg:grid-cols-3">
@@ -82,47 +134,26 @@ export default async function ProjectDetailsPage({ params }: Props) {
               timelineLabel={t("common.timelineLabel")}
               roleLabel={t("common.roleLabel")}
               industryLabel={t("common.industryLabel")}
+              companyLabel={t("common.companyLabel")}
               ctaLabel={t("common.ctaLabel")}
-              ctaHref={`/${locale}#contact`}
+              ctaHref={`/${locale}?variant=${projectId}#contact`}
             />
           </Reveal>
         </section>
 
-        <section className="mx-auto mt-8 max-w-7xl px-6">
-          <div className="grid gap-6 md:grid-cols-2">
-            <Reveal
-              direction="left"
-              className="hover:border-primary/50 relative order-1 overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-10 text-center transition-colors md:order-2 dark:border-slate-800 dark:bg-slate-900"
-            >
-              <h2 className="text-foreground-light dark:text-foreground-dark text-sm font-bold tracking-widest uppercase">
-                {t("common.nextProjectLabel")}
-              </h2>
-              <Link
-                href={`/${locale}/projects/${nextProjectId}`}
-                className="group mt-6 inline-flex items-center gap-3"
-              >
-                <span className="text-foreground-light dark:text-foreground-dark group-hover:text-primary text-3xl font-black transition-colors md:text-4xl">
-                  {nextTitle}
-                </span>
-                <ArrowRight className="text-primary transition-transform group-hover:translate-x-2" />
-              </Link>
-            </Reveal>
-
-            <Reveal
-              direction="right"
-              className="hover:border-primary/50 relative order-2 overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-10 text-center transition-colors md:order-1 dark:border-slate-800 dark:bg-slate-900"
-            >
-              <h2 className="text-foreground-light dark:text-foreground-dark text-sm font-bold tracking-widest uppercase">
-                {t("common.backToPortfolio")}
-              </h2>
-              <Link
-                href={`/${locale}#projects`}
-                className="bg-primary mt-6 inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-bold text-white transition-all hover:brightness-110"
-              >
-                {t("common.backToPortfolio")}
-              </Link>
-            </Reveal>
-          </div>
+        <section className="mx-auto mt-8 grid max-w-7xl gap-6 px-6 md:grid-cols-2">
+          <ProjectNavCard
+            direction="left"
+            label={t("common.prevProjectLabel")}
+            href={`/${locale}/projects/${prevProjectId}`}
+            title={tProjects(`projects.${prevProjectId}.title`)}
+          />
+          <ProjectNavCard
+            direction="right"
+            label={t("common.nextProjectLabel")}
+            href={`/${locale}/projects/${nextProjectId}`}
+            title={tProjects(`projects.${nextProjectId}.title`)}
+          />
         </section>
       </main>
 

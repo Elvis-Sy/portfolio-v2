@@ -1,6 +1,12 @@
 import type { ProjectDetailMeta } from "./types"
 
-export const PROJECT_ORDER = ["vokatrao", "flotmax", "moodspace", "portfolio-2", "portfolio"] as const
+export const PROJECT_ORDER = [
+  "vokatrao",
+  "flotmax",
+  "moodspace",
+  "portfolio-2",
+  "portfolio",
+] as const
 
 export const PROJECT_DETAIL_META: Record<string, ProjectDetailMeta> = {
   vokatrao: {
@@ -41,7 +47,7 @@ export const PROJECT_DETAIL_META: Record<string, ProjectDetailMeta> = {
     liveUrl: "https://elvissy.vercel.app",
     sourceUrl: "https://github.com/Elvis-Sy/portfolio-v2",
     stack: {
-      frontend: ["Next.js", "TypeScript", "Tailwind CSS"]
+      frontend: ["Next.js", "TypeScript", "Tailwind CSS"],
     },
   },
   portfolio: {
@@ -77,12 +83,12 @@ export const getProjectStackPreview = (
   return getProjectStackAll(projectId).slice(0, limit)
 }
 
-export const getNextProjectId = (projectId: string) => {
-  const currentIndex = PROJECT_ORDER.indexOf(projectId as (typeof PROJECT_ORDER)[number])
+/** Projet voisin dans PROJECT_ORDER (step = 1 : suivant, -1 : précédent), en boucle. */
+export const getAdjacentProjectId = (projectId: string, step: 1 | -1) => {
+  const count = PROJECT_ORDER.length
+  const currentIndex = PROJECT_ORDER.indexOf(
+    projectId as (typeof PROJECT_ORDER)[number]
+  )
 
-  if (currentIndex === -1) {
-    return PROJECT_ORDER[0]
-  }
-
-  return PROJECT_ORDER[(currentIndex + 1) % PROJECT_ORDER.length]
+  return PROJECT_ORDER[(currentIndex + step + count) % count]
 }
