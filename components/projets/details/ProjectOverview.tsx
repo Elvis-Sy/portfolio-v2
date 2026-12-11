@@ -1,11 +1,10 @@
 import { CheckCircle2, Sparkles } from "lucide-react"
-import type { DetailStat, ProjectDetailsContent } from "./types"
+import type { ProjectDetailsContent } from "./types"
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal"
 import CountUp from "@/components/motion/CountUp"
 
 type Props = {
   content: ProjectDetailsContent
-  stats: DetailStat[]
   overviewLabel: string
   challengeTitle: string
   solutionLabel: string
@@ -18,7 +17,6 @@ type Props = {
 
 const ProjectOverview = ({
   content,
-  stats,
   overviewLabel,
   challengeTitle,
   solutionLabel,
@@ -91,7 +89,7 @@ const ProjectOverview = ({
           className="grid grid-cols-1 gap-6 sm:auto-cols-fr sm:grid-flow-col sm:grid-cols-none"
           stagger={0.12}
         >
-          {stats.map((stat) => (
+          {content.stats.map((stat) => (
             <RevealItem
               key={stat.label}
               scale={0.9}

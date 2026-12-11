@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useCallback, useMemo } from "react"
+import { useState } from "react"
 import useEmblaCarousel from "embla-carousel-react"
 import Autoplay from "embla-carousel-autoplay"
 import { ChevronRight, ChevronLeft } from "lucide-react"
@@ -27,32 +27,14 @@ const baseProjects = PROJECT_ORDER.map((id) => {
 const Projets = () => {
   const t = useTranslations("Projets")
   const locale = useLocale()
-  const autoplay = useMemo(
-    () =>
-      Autoplay({
-        delay: 10000,
-        stopOnInteraction: true,
-      }),
-    []
+  const [autoplay] = useState(() =>
+    Autoplay({ delay: 10000, stopOnInteraction: true })
   )
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
-    {
-      loop: true,
-      align: "start",
-      skipSnaps: true,
-      containScroll: "trimSnaps",
-    },
+    { loop: true, align: "start", skipSnaps: true },
     [autoplay]
   )
-
-  const scrollPrev = useCallback(() => {
-    emblaApi?.scrollPrev()
-  }, [emblaApi])
-
-  const scrollNext = useCallback(() => {
-    emblaApi?.scrollNext()
-  }, [emblaApi])
 
   const projects = baseProjects.map((project) => ({
     ...project,
@@ -88,7 +70,7 @@ const Projets = () => {
             <Button
               aria-label={t("prevAria")}
               variant="ghost"
-              onClick={scrollPrev}
+              onClick={() => emblaApi?.scrollPrev()}
               className={NAV_BUTTON}
             >
               <ChevronLeft className="transition-transform group-hover:-translate-x-0.5" />
@@ -97,7 +79,7 @@ const Projets = () => {
             <Button
               aria-label={t("nextAria")}
               variant="ghost"
-              onClick={scrollNext}
+              onClick={() => emblaApi?.scrollNext()}
               className={NAV_BUTTON}
             >
               <ChevronRight className="transition-transform group-hover:translate-x-0.5" />
@@ -105,7 +87,11 @@ const Projets = () => {
           </Reveal>
         </div>
 
-        <div className="overflow-hidden active:cursor-grabbing" ref={emblaRef}>
+        {/* pb-6 : place pour les cartes, décalées de 24px avant leur animation */}
+        <div
+          className="-mb-6 overflow-hidden pb-6 active:cursor-grabbing"
+          ref={emblaRef}
+        >
           <RevealGroup className="flex" stagger={0.12}>
             {projects.map((project) => (
               <div

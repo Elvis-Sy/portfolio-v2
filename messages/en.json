@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Elvis Sylvano | Software engineer",
-    "description": "Software engineer and backend-focused full-stack developer in Antananarivo, Madagascar: secure APIs, Next.js, NestJS, PostgreSQL, DevOps. See my projects.",
+    "description": "Software engineer and full-stack developer in Antananarivo, Madagascar: secure APIs, Next.js, NestJS, PostgreSQL, DevOps. See my projects.",
     "jobTitle": "Software engineer",
     "ogTagline": "Secure APIs · Next.js · NestJS · PostgreSQL · DevOps"
   },
@@ -18,8 +18,8 @@
     "projectsButton": "View my projects",
     "contactButton": "Contact me",
     "experienceLabel": "Experience",
-    "experienceValue": "+3 yrs",
-    "altPortrait": "Portrait Elvis Sylvano"
+    "experienceValue": "3+ yrs",
+    "altPortrait": "Portrait of Elvis Sylvano"
   },
   "Navbar": {
     "links": {
@@ -37,7 +37,7 @@
     "titlePrefix": "Hello — My name is",
     "titleName": "Elvis",
     "titleSuffix": "Sylvano",
-    "description": "I'm the kind of developer who's driven by constant curiosity and loves when there's a tricky technical problem to solve... that's definitely the kind of thing I enjoy exploring. I'm someone who's straightforward and learns quickly. For me, whether it's debugging or finishing a level in a game, the satisfaction comes from how you overcome the challenge. So I strive to create solutions that are performant, scalable, and user-friendly, with always this desire to do better and go further.",
+    "description": "I'm the kind of developer who's driven by constant curiosity and loves when there's a tricky technical problem to solve... that's definitely the kind of thing I enjoy exploring. I'm straightforward and a quick learner. For me, whether it's debugging or finishing a level in a game, the satisfaction comes from how you overcome the challenge. So I strive to create solutions that are performant, scalable, and user-friendly, always with the desire to do better and go further.",
     "badges": ["Autonomous", "Curious", "Methodical"],
     "statsLabel": "Projects completed",
     "cvButton": "Download CV"
@@ -53,7 +53,7 @@
         "date": "2026",
         "bullets": [
           "Earned a Master's in Computer Science in the \"Software Engineering and Information Systems\" track.",
-          "Deepened advanced software architectures and distributed systems through academic projects focused on performance and scalable applications."
+          "Deepened my knowledge of advanced software architectures and distributed systems through academic projects focused on performance and scalable applications."
         ]
       },
       {
@@ -72,7 +72,7 @@
         "company": "Orange Digital Center",
         "date": "March 2026",
         "bullets": [
-          "Discovery of DevOps and automated application deployment.",
+          "Introduction to DevOps and automated application deployment.",
           "Mastery of containerization tools (Docker), CI/CD (GitHub Actions & GitLab CI), and code analysis (SonarQube)."
         ]
       },
@@ -93,8 +93,8 @@
         "date": "Sept - Dec 2024",
         "bullets": [
           "Built a leave management platform covering requests, approvals, and tracking with Next.js, NestJS, and MySQL.",
-          "Modeled a relational database (employees, requests, approvals,...).",
-          "Implemented REST APIs with RBAC- and JWT-based authentication."
+          "Modeled a relational database (employees, requests, approvals, etc.).",
+          "Implemented REST APIs with JWT authentication and role-based access control (RBAC)."
         ]
       },
       {
@@ -144,7 +144,13 @@
       {
         "id": "languages",
         "title": "Languages",
-        "items": ["JavaScript (ES6+)", "TypeScript", "Python", "HTML5/CSS3"]
+        "items": [
+          "JavaScript (ES6+)",
+          "TypeScript",
+          "Python",
+          "Java",
+          "HTML5/CSS3"
+        ]
       },
       {
         "id": "frameworks",
@@ -156,18 +162,34 @@
           "NestJS",
           "Django",
           "FastAPI",
+          "Spring Boot",
           "Tailwind CSS / DaisyUI"
         ]
       },
       {
         "id": "databases",
         "title": "Databases",
-        "items": ["PostgreSQL", "MongoDB", "MySQL", "Supabase"]
+        "items": [
+          "PostgreSQL",
+          "MongoDB",
+          "MySQL",
+          "Redis",
+          "Supabase",
+          "Prisma",
+          "Drizzle ORM"
+        ]
       },
       {
         "id": "tools",
         "title": "Tools",
-        "items": ["Git / GitHub", "GitLab", "Docker", "AWS (S3, EC2)", "Figma"]
+        "items": [
+          "Git / GitHub",
+          "GitLab",
+          "Docker",
+          "AWS (S3, EC2)",
+          "Vitest",
+          "Figma"
+        ]
       }
     ]
   },
@@ -235,12 +257,12 @@
       "overviewLabel": "01. Overview",
       "challengeTitle": "The challenge",
       "solutionTitle": "Implemented solutions",
-      "featuresTitle": "Implemented features",
+      "featuresTitle": "Key features",
       "statsLabel": "Impact & Results",
       "timelineLabel": "Timeline",
       "roleLabel": "Role",
       "industryLabel": "Industry",
-      "ctaLabel": "Request similar project",
+      "ctaLabel": "Request a similar project",
       "nextProjectLabel": "Next project",
       "prevProjectLabel": "Previous project",
       "companyLabel": "Company",
@@ -262,11 +284,11 @@
           "Stay simple to use, even on a weak connection, for a team where everyone records their part."
         ],
         "solution": "A three-step platform: production guides reviewed by agronomists, a simulation to cost out the project, then an app where users log what happens and the stock, expenses and margin are computed automatically.",
-        "solutionHighlight": "From the first costed project to daily tracking, owners know at any time whether their farm makes money, even thousands of kilometres away.",
+        "solutionHighlight": "From the first costed project to daily tracking, owners know at any time whether their farm makes money, even thousands of kilometers away.",
         "features": [
           {
             "title": "Beginner guides",
-            "desc": "Guides per production (broilers, laying hens, tomatoes...) checked by agronomists, available without an account."
+            "desc": "Guides for each type of production (broilers, laying hens, tomatoes...) checked by agronomists, available without an account."
           },
           {
             "title": "Project simulation",
@@ -274,7 +296,7 @@
           },
           {
             "title": "Remote tracking",
-            "desc": "Log for each batch, stock with low-stock alerts, expenses, sales and margin per batch."
+            "desc": "A log for each batch, low-stock alerts, expenses, sales, and margin per batch."
           },
           {
             "title": "Teamwork",
@@ -297,21 +319,21 @@
       },
       "flotmax": {
         "summary": "Educational platform to solve, simulate, and visualize maximum flow problems with a simple and fast interface.",
-        "challenge": "We were asked to program the process and calculation steps to solve a maximum flow problem in order to facilitate verification on paper.",
+        "challenge": "We were asked to program the process and calculation steps to solve a maximum flow problem to make it easier to check work done on paper.",
         "challengePoints": [
-          "Implement of the Ford-Fulkerson and MANUEL BLOCH algorithms.",
-          "Use the DFS route."
+          "Implement the Ford-Fulkerson and Manuel Bloch algorithms.",
+          "Use DFS traversal."
         ],
         "solution": "An interactive interface was created to draw graphs, run calculations, and display the steps of each iteration until the maximum flow is obtained.",
-        "solutionHighlight": "The solution accelerated algorithm comprehension and reduced resolution time for complex exercises.",
+        "solutionHighlight": "The solution made the algorithms easier to understand and reduced the time needed to solve complex exercises.",
         "features": [
           {
             "title": "Step-by-step simulation",
-            "desc": "Detailed iteration display to follow each capacity update."
+            "desc": "Detailed view of each iteration to follow every capacity update."
           },
           {
             "title": "Graph editing",
-            "desc": "Quick addition/removal of nodes and edges with constraint controls."
+            "desc": "Quick addition/removal of nodes and edges with constraint checks."
           },
           {
             "title": "Automatic verification",
@@ -328,42 +350,42 @@
             "label": "More test cases"
           }
         ],
-        "timeline": "2 week",
+        "timeline": "2 weeks",
         "role": "Lead programmer",
         "industry": "Education"
       },
       "moodspace": {
-        "summary": "Mood tracking application featuring temporal visualizations to help users better understand their emotional cycles.",
+        "summary": "Mood tracking application with visualizations over time to help users better understand their emotional cycles.",
         "challenge": "Users lacked simple tools to record their mood and focus their attention.",
         "challengePoints": [
-          "Implement a 'Client-side Storage' solution.",
+          "Implement a client-side storage solution.",
           "Create clear charts to visualize trends.",
           "Develop an engaging experience to encourage consistent use."
         ],
-        "solution": "Created an ultra-simple input journey, weekly charts, and other user-friendly sections.",
+        "solution": "An ultra-simple entry flow, weekly charts, and other user-friendly sections.",
         "solutionHighlight": "The app enables users to better understand their emotions and adopt consistent tracking habits.",
         "features": [
           {
-            "title": "AI Assistant",
+            "title": "AI assistant",
             "desc": "The ultimate companion to guide users in expressing their emotions."
           },
           {
-            "title": "Evolutionary Curves",
+            "title": "Trend curves",
             "desc": "Clear visualization of trends over 7, 30, and 90 days."
           },
           {
-            "title": "Personalized Moodboard",
+            "title": "Personalized moodboard",
             "desc": "A creative space to visually express one's emotions."
           },
           {
-            "title": "Todo List",
+            "title": "To-do list",
             "desc": "Task management tool to help channel focus and reduce stress."
           }
         ],
         "stats": [
           {
             "value": "4.7/5",
-            "label": "Average mood Rating"
+            "label": "Average user mood"
           }
         ],
         "timeline": "1.5 weeks",
@@ -372,14 +394,14 @@
       },
       "portfolio-2": {
         "summary": "Second version of my portfolio with an emphasis on performance, modularity, and improved project presentation.",
-        "challenge": "The previous site was limited in its ability to present detailed case studies and easily evolve, and lacked fluidity and speed at startup.",
+        "challenge": "The previous site made it hard to present detailed case studies or add new content, and it lacked smoothness and speed at startup.",
         "challengePoints": [
           "Improve performance for faster loading.",
           "Optimize the user experience with animations and a more consistent design.",
           "Highlight service offerings."
         ],
-        "solution": "Complete redesign with reusable components and clear content structuring.",
-        "solutionHighlight": "This version facilitates future development and allows for better readability of technical achievements.",
+        "solution": "Complete redesign with reusable components and a clear content structure.",
+        "solutionHighlight": "This version makes future changes easier and presents technical work more clearly.",
         "features": [
           {
             "title": "Consistent design system",
@@ -390,7 +412,7 @@
             "desc": "Adaptive theme for a better user experience."
           },
           {
-            "title": "Measured animations",
+            "title": "Subtle animations",
             "desc": "Smooth interactions without impacting performance."
           },
           {
@@ -413,7 +435,7 @@
         "industry": "Personal brand"
       },
       "portfolio": {
-        "summary": "First version of the portfolio that served as the basis for structuring my positioning and my first public projects.",
+        "summary": "First version of my portfolio, which laid the groundwork for my positioning and my first public projects.",
         "challenge": "Quickly launch a professional online showcase while maintaining a clean and modern style.",
         "challengePoints": [
           "Deliver within a short timeframe to avoid losing visibility.",
@@ -421,35 +443,34 @@
           "Adopt a modern aesthetic that reflects my professional image."
         ],
         "solution": "Implementation of an initial version focused on readability with essential sections and a modern front-end stack.",
-        "solutionHighlight": "This foundation allowed us to gather valuable feedback and prepare for the migration to V2.",
+        "solutionHighlight": "This foundation allowed me to gather valuable feedback and prepare for the migration to V2.",
         "features": [
           {
             "title": "Clear landing page",
-            "desc": "Direct presentation of profile and contacts."
+            "desc": "Direct presentation of my profile and contact details."
           },
           {
             "title": "Essential sections",
-            "desc": "Experience, projects, and contact information accessible with a single scroll."
+            "desc": "Experience, projects, and contact information accessible in a single scroll."
           },
           {
-            "title": "Modern Theme",
-            "desc": "Coherent palette and typography with a futuristic image."
+            "title": "Modern theme",
+            "desc": "Coherent palette and typography with a futuristic look."
           }
         ],
         "stats": [
           {
             "value": "20+",
-            "label": "Unique Visitors"
+            "label": "Unique visitors"
           },
           {
             "value": "3",
-
-            "label": "Featured Projects"
+            "label": "Featured projects"
           }
         ],
         "timeline": "1 week",
         "role": "Developer",
-        "industry": "Personal Brand"
+        "industry": "Personal brand"
       }
     }
   }

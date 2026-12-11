@@ -2,7 +2,7 @@ import { cn } from "@/lib/cn"
 import React from "react"
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "outline" | "ghost"
+  variant?: "primary" | "ghost"
 }
 
 const Button = ({
@@ -19,8 +19,6 @@ const Button = ({
 
         variant === "primary" &&
           "bg-primary shadow-primary/20 text-white shadow-lg hover:brightness-110",
-        variant === "outline" &&
-          "border-primary text-primary hover:bg-primary/5 border-2",
         variant === "ghost" &&
           "text-slate-600 hover:bg-slate-100 dark:text-slate-400",
 

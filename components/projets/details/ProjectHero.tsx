@@ -7,6 +7,8 @@ import SplitWords from "@/components/motion/SplitWords"
 type Props = {
   badgeLabel: string
   title: string
+  titleClassName?: string
+  invertTitleColors?: boolean
   summary: string
   tags: string[]
   image: string
@@ -22,6 +24,8 @@ type Props = {
 const ProjectHero = ({
   badgeLabel,
   title,
+  titleClassName = "text-primary",
+  invertTitleColors = false,
   summary,
   tags,
   image,
@@ -34,12 +38,15 @@ const ProjectHero = ({
   credit,
 }: Props) => {
   const words = title.split(" ")
-  const highlighted = words.pop() ?? ""
+  const lastWord = words.pop() ?? ""
   const prefix = words.join(" ")
+  const [prefixClassName, lastWordClassName] = invertTitleColors
+    ? [titleClassName, undefined]
+    : [undefined, titleClassName]
 
   return (
-    <section className="pattern-section bg-white/50 dark:border-slate-800 dark:bg-slate-900/50">
-      <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 py-20 lg:grid-cols-2">
+    <section className="pattern-section bg-white/50 dark:bg-slate-900/50">
+      <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-16 px-6 py-20 lg:grid-cols-2">
         <RevealGroup
           onMount
           stagger={0.12}
@@ -60,12 +67,19 @@ const ProjectHero = ({
             </RevealItem>
 
             <h1 className="text-foreground-light dark:text-foreground-dark text-5xl leading-tight font-black md:text-7xl">
-              {prefix && <SplitWords onMount delay={0.25} text={prefix} />}{" "}
+              {prefix && (
+                <SplitWords
+                  onMount
+                  delay={0.25}
+                  text={prefix}
+                  wordClassName={prefixClassName}
+                />
+              )}{" "}
               <SplitWords
                 onMount
                 delay={0.4}
-                text={highlighted}
-                wordClassName="text-primary"
+                text={lastWord}
+                wordClassName={lastWordClassName}
               />
             </h1>
 
@@ -134,7 +148,7 @@ const ProjectHero = ({
         >
           <div className="relative">
             <div className="bg-primary absolute inset-0 rounded-full opacity-10 blur-[120px]"></div>
-            <div className="bg-background-dark/80 overflow-hidden rounded-xl border border-slate-800/80 p-2">
+            <div className="bg-primary/30 border-primary/30 relative overflow-hidden rounded-xl border p-1">
               <Image
                 src={image}
                 alt={title}

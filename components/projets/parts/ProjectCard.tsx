@@ -66,7 +66,7 @@ const ProjectCard = ({ project, linkLabel, moreLabel }: Props) => {
           src="/projects/project-bg.svg"
           alt=""
           fill
-          className="pointer-events-none absolute inset-0 object-cover opacity-20"
+          className="pointer-events-none object-cover opacity-20"
         />
 
         <Image
@@ -122,7 +122,7 @@ const ProjectCard = ({ project, linkLabel, moreLabel }: Props) => {
 
             <Link
               href={project.href}
-              className="text-primary inline-flex items-center gap-2 font-bold hover:underline"
+              className="md:text-primary max-md:bg-primary max-md:shadow-primary/30 inline-flex items-center gap-2 font-bold max-[374px]:text-sm max-[339px]:text-xs max-md:w-full max-md:justify-center max-md:rounded-xl max-md:px-2 max-md:py-3 max-md:text-white max-md:shadow-lg max-md:transition-transform max-md:active:scale-95 md:hover:underline"
             >
               {linkLabel}
               <ArrowUpRightFromSquare size={18} />
