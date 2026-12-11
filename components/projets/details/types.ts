@@ -1,9 +1,9 @@
-export type DetailFeature = {
+type DetailFeature = {
   title: string
   desc: string
 }
 
-export type DetailStat = {
+type DetailStat = {
   label: string
   value: string
 }
@@ -26,6 +26,10 @@ export type ProjectDetailsContent = {
 export type ProjectDetailMeta = {
   image: string
   gradient: [string, string]
+  /** Classe de couleur du titre de la page de détails (par défaut : text-primary). */
+  titleClassName?: string
+  /** Colore le début du titre au lieu du dernier mot. */
+  invertTitleColors?: boolean
   liveUrl: string
   sourceUrl?: string
   stack: {
