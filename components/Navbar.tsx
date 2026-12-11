@@ -60,8 +60,8 @@ const Navbar = () => {
 
   return (
     <m.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: hidden ? -80 : 0, opacity: 1 }}
+      initial={false}
+      animate={{ y: hidden ? -80 : 0 }}
       transition={{ duration: 0.5, ease: EASE_OUT }}
       className={`text-foreground-light dark:text-foreground-dark fixed top-0 right-0 left-0 z-50 border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300 ${
         scrolled

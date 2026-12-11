@@ -23,9 +23,10 @@ const ProjectSidebar = ({
   ctaLabel,
   ctaHref,
 }: Props) => {
-  const frontendStack = meta.stack.frontend ?? []
-  const backendStack = meta.stack.backend ?? []
-  const hasStack = frontendStack.length > 0 || backendStack.length > 0
+  const stacks = [
+    { label: "Frontend", items: meta.stack.frontend ?? [] },
+    { label: "Backend & Infrastructure", items: meta.stack.backend ?? [] },
+  ].filter(({ items }) => items.length > 0)
 
   const infoRows = [
     ...(content.company
@@ -39,15 +40,15 @@ const ProjectSidebar = ({
   return (
     <aside className="h-full space-y-8">
       <div className="rounded-3xl border border-slate-200 bg-white p-8 lg:sticky lg:top-24 dark:border-slate-800 dark:bg-slate-900">
-        {hasStack && (
-          <div className="mb-8 space-y-4">
-            {frontendStack.length > 0 && (
-              <>
+        {stacks.length > 0 && (
+          <div className="mb-8 space-y-6">
+            {stacks.map(({ label, items }) => (
+              <div key={label} className="space-y-4">
                 <p className="text-foreground-light/60 dark:text-foreground-dark/60 text-xs font-bold tracking-widest uppercase">
-                  Frontend
+                  {label}
                 </p>
                 <div className="text-foreground-light dark:text-foreground-dark flex flex-wrap gap-2">
-                  {frontendStack.map((item) => (
+                  {items.map((item) => (
                     <span
                       key={item}
                       className="border-primary/30 bg-primary/5 inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium"
@@ -57,27 +58,8 @@ const ProjectSidebar = ({
                     </span>
                   ))}
                 </div>
-              </>
-            )}
-
-            {backendStack.length > 0 && (
-              <>
-                <p className="text-foreground-light/60 dark:text-foreground-dark/60 mt-6 text-xs font-bold tracking-widest uppercase">
-                  Backend & Infrastructure
-                </p>
-                <div className="text-foreground-light dark:text-foreground-dark flex flex-wrap gap-2">
-                  {backendStack.map((item) => (
-                    <span
-                      key={item}
-                      className="border-primary/30 bg-primary/5 inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium"
-                    >
-                      <span className="bg-primary size-1.5 rounded-full"></span>
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </>
-            )}
+              </div>
+            ))}
           </div>
         )}
 

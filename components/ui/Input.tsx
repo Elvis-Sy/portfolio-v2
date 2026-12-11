@@ -20,7 +20,7 @@ const Input = ({
   ...props
 }: InputProps) => {
   const inputId = props.id ?? props.name
-  const errorId = inputId ? `${inputId}-error` : undefined
+  const errorId = error && inputId ? `${inputId}-error` : undefined
   const cls =
     `${baseClass} ${error ? "border-red-500 focus:border-red-400 focus:ring-red-400" : ""} ${
       className ?? ""

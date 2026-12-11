@@ -63,10 +63,8 @@ const Proficiencies = () => {
                     <m.span
                       key={it}
                       variants={{
-                        hidden: { opacity: 0, scale: 0.6, y: 10 },
+                        hidden: { y: 10 },
                         show: {
-                          opacity: 1,
-                          scale: 1,
                           y: 0,
                           transition: {
                             type: "spring",

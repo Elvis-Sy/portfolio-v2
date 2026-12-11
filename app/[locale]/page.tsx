@@ -22,7 +22,7 @@ export default async function Home({ params }: Props) {
     name: SITE_NAME,
     alternateName: "Elvis Sylvano Andriamanantena",
     url: `${SITE_URL}/${locale}`,
-    image: `${SITE_URL}/me/profile.png`,
+    image: `${SITE_URL}/me/profile.webp`,
     jobTitle: t("jobTitle"),
     address: {
       "@type": "PostalAddress",
@@ -34,6 +34,7 @@ export default async function Home({ params }: Props) {
       name: "École Nationale d'Informatique (ENI) Fianarantsoa",
     },
     knowsAbout: [
+      "Software engineering",
       "TypeScript",
       "Next.js",
       "React",

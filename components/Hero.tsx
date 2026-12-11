@@ -51,7 +51,7 @@ const Hero = () => {
             className="space-y-8"
           >
             {/* STATUS */}
-            <RevealItem distance={16} blur>
+            <RevealItem distance={16}>
               <div className="bg-primary/10 border-primary/20 text-primary inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold tracking-widest uppercase">
                 <span className="relative flex h-2 w-2">
                   <span className="bg-primary absolute inline-flex h-full w-full animate-ping rounded-full opacity-75"></span>
@@ -74,10 +74,10 @@ const Hero = () => {
             </h1>
 
             {/* TYPEWRITER MIS EN AVANT */}
-            <RevealItem blur scale={0.96}>
+            <RevealItem scale={0.96}>
               <div className="relative">
                 <div className="border-primary/20 bg-background-light/60 dark:bg-background-dark/60 rounded-xl border px-6 py-4 text-xl font-bold backdrop-blur-md md:text-2xl">
-                  <div className={GRADIENT}>
+                  <div className={`min-h-7 md:min-h-8 ${GRADIENT}`}>
                     <Typewriter
                       options={{
                         strings: [...typewriterStrings],
@@ -123,15 +123,15 @@ const Hero = () => {
             className="relative mx-auto aspect-square w-full max-w-72 sm:max-w-sm lg:max-w-md"
           >
             <m.div
-              initial={{ opacity: 0, rotate: 0, scale: 0.8 }}
-              animate={{ opacity: 0.1, rotate: 6, scale: 1 }}
+              initial={{ rotate: 0, scale: 0.8 }}
+              animate={{ rotate: 6, scale: 1 }}
               transition={{ duration: 1.2, ease: EASE_OUT, delay: 0.2 }}
-              className="bg-primary/20 absolute inset-0 rounded-4xl"
+              className="bg-primary/20 absolute inset-0 rounded-4xl opacity-10"
             />
 
             <m.div
-              initial={{ opacity: 0, rotate: 8, scale: 0.85, y: 40 }}
-              animate={{ opacity: 1, rotate: -3, scale: 1, y: 0 }}
+              initial={{ rotate: 0, scale: 0.94, y: 24 }}
+              animate={{ rotate: -3, scale: 1, y: 0 }}
               transition={{
                 type: "spring",
                 stiffness: 70,
@@ -146,15 +146,15 @@ const Hero = () => {
                 fill
                 sizes="(max-width: 639px) 288px, (max-width: 1023px) 384px, 448px"
                 className="object-cover"
-                src="/me/profile.png"
+                src="/me/profile.webp"
                 priority
               />
             </m.div>
 
             <m.div
               style={{ y: badgeY }}
-              initial={{ opacity: 0, scale: 0.6, x: 30 }}
-              animate={{ opacity: 1, scale: 1, x: 0 }}
+              initial={{ scale: 0.8, x: 16 }}
+              animate={{ scale: 1, x: 0 }}
               transition={{
                 type: "spring",
                 stiffness: 260,

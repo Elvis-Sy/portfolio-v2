@@ -79,7 +79,12 @@ const Projets = () => {
             </h3>
           </div>
 
-          <Reveal direction="left" delay={0.2} className="flex gap-4">
+          <Reveal
+            direction="left"
+            distance={16}
+            delay={0.2}
+            className="flex gap-4"
+          >
             <Button
               aria-label={t("prevAria")}
               variant="ghost"
@@ -107,7 +112,7 @@ const Projets = () => {
                 key={project.id}
                 className="min-w-0 flex-[0_0_100%] px-4 md:flex-[0_0_33.333%]"
               >
-                <RevealItem distance={60}>
+                <RevealItem distance={24}>
                   <ProjectCard
                     project={project}
                     linkLabel={t("linkLabel")}

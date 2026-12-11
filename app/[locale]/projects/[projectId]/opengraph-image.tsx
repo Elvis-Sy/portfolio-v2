@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises"
-import { join } from "node:path"
 import { ImageResponse } from "next/og"
 import { notFound } from "next/navigation"
 import { getTranslations } from "next-intl/server"
@@ -8,6 +6,7 @@ import {
   PROJECT_ORDER,
 } from "@/components/projets/details/projectDetails.data"
 import { locales } from "@/i18n/request"
+import { publicImageAsPng } from "@/lib/ogImage"
 import { SITE_NAME } from "@/lib/seo"
 
 export const alt = `${SITE_NAME} — Portfolio`
@@ -27,8 +26,7 @@ export default async function Image({ params }: Props) {
   if (!meta) notFound()
 
   const t = await getTranslations({ locale, namespace: "Projets" })
-  const screenshot = await readFile(join(process.cwd(), "public", meta.image))
-  const screenshotSrc = `data:image/png;base64,${screenshot.toString("base64")}`
+  const screenshotSrc = await publicImageAsPng(meta.image)
 
   return new ImageResponse(
     <div

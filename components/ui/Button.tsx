@@ -1,9 +1,8 @@
-import { cn } from "@/lib/cn" // Importe ton utilitaire
+import { cn } from "@/lib/cn"
 import React from "react"
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "outline" | "ghost"
-  isLoading?: boolean
 }
 
 const Button = ({

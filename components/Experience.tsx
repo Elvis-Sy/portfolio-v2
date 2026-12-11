@@ -17,11 +17,9 @@ type ExperienceItem = {
 }
 
 const cardVariants = (fromRight: boolean): Variants => ({
-  hidden: { opacity: 0, x: fromRight ? 70 : -70, rotate: fromRight ? 2 : -2 },
+  hidden: { x: fromRight ? 20 : -20 },
   show: {
-    opacity: 1,
     x: 0,
-    rotate: 0,
     transition: {
       duration: 0.8,
       ease: EASE_OUT,
@@ -32,8 +30,8 @@ const cardVariants = (fromRight: boolean): Variants => ({
 })
 
 const bulletVariants: Variants = {
-  hidden: { opacity: 0, y: 8 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  hidden: { y: 8 },
+  show: { y: 0, transition: { duration: 0.5 } },
 }
 
 const Experience = () => {
@@ -98,8 +96,8 @@ const Experience = () => {
                 className="group relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse"
               >
                 <m.div
-                  initial={{ scale: 0, opacity: 0 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
+                  initial={{ scale: 0.6 }}
+                  whileInView={{ scale: 1 }}
                   viewport={{ once: true, amount: 1 }}
                   transition={{
                     type: "spring",

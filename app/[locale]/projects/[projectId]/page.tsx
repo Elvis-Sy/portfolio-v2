@@ -126,7 +126,6 @@ export default async function ProjectDetailsPage({ params }: Props) {
           summary={content.summary}
           tags={tags}
           image={projectMeta.image}
-          gradient={projectMeta.gradient}
           liveUrl={projectMeta.liveUrl}
           sourceUrl={projectMeta.sourceUrl}
           liveLabel={t("common.liveDemo")}
@@ -156,7 +155,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
             />
           </div>
 
-          <Reveal direction="right" distance={40} delay={0.2}>
+          <Reveal direction="right" distance={24} delay={0.2}>
             <ProjectSidebar
               meta={projectMeta}
               content={content}

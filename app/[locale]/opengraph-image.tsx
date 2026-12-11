@@ -1,8 +1,7 @@
-import { readFile } from "node:fs/promises"
-import { join } from "node:path"
 import { ImageResponse } from "next/og"
 import { getTranslations } from "next-intl/server"
 import { locales } from "@/i18n/request"
+import { publicImageAsPng } from "@/lib/ogImage"
 import { SITE_NAME, SITE_URL } from "@/lib/seo"
 
 export const alt = `${SITE_NAME} — Portfolio`
@@ -16,8 +15,7 @@ export const generateStaticParams = () => locales.map((locale) => ({ locale }))
 export default async function Image({ params }: Props) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: "Metadata" })
-  const photo = await readFile(join(process.cwd(), "public/me/profile.png"))
-  const photoSrc = `data:image/png;base64,${photo.toString("base64")}`
+  const photoSrc = await publicImageAsPng("/me/profile.webp")
 
   return new ImageResponse(
     <div

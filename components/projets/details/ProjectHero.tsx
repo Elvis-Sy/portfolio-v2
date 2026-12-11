@@ -10,7 +10,6 @@ type Props = {
   summary: string
   tags: string[]
   image: string
-  gradient: [string, string]
   liveUrl: string
   sourceUrl?: string
   liveLabel: string
@@ -26,7 +25,6 @@ const ProjectHero = ({
   summary,
   tags,
   image,
-  gradient,
   liveUrl,
   sourceUrl,
   liveLabel,
@@ -49,7 +47,7 @@ const ProjectHero = ({
           className="order-2 space-y-8 lg:order-1"
         >
           <div className="space-y-4">
-            <RevealItem distance={16} blur className="flex flex-wrap gap-2">
+            <RevealItem distance={16} className="flex flex-wrap gap-2">
               <div className="text-primary bg-primary/10 border-primary/20 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold tracking-widest uppercase">
                 {badgeLabel}
               </div>
@@ -67,10 +65,7 @@ const ProjectHero = ({
                 onMount
                 delay={0.4}
                 text={highlighted}
-                wordClassName="bg-clip-text text-transparent"
-                wordStyle={{
-                  backgroundImage: `linear-gradient(90deg, ${gradient[0]}, ${gradient[1]})`,
-                }}
+                wordClassName="text-primary"
               />
             </h1>
 
@@ -132,7 +127,7 @@ const ProjectHero = ({
 
         <Reveal
           direction="right"
-          distance={60}
+          distance={24}
           scale={0.94}
           duration={1}
           className="order-1 lg:order-2"
@@ -145,6 +140,7 @@ const ProjectHero = ({
                 alt={title}
                 width={1280}
                 height={800}
+                sizes="(max-width: 1023px) 100vw, 600px"
                 className="h-full w-full rounded-lg object-contain"
                 priority
               />

@@ -24,7 +24,6 @@ export type ProjectDetailsContent = {
 }
 
 export type ProjectDetailMeta = {
-  id: string
   image: string
   gradient: [string, string]
   liveUrl: string

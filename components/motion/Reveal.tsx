@@ -25,37 +25,31 @@ export const staggerVariants = (stagger: number, delay = 0): Variants => ({
 type RevealOptions = {
   direction?: "up" | "left" | "right"
   distance?: number
-  blur?: boolean
   scale?: number
   duration?: number
   delay?: number
 }
 
+/**
+ * The hidden state must stay readable: it is what the server renders, so anything
+ * hidden here (opacity, blur…) stays invisible until the JS has loaded.
+ */
 const revealVariants = ({
   direction = "up",
   distance = 32,
-  blur = false,
   scale = 1,
   duration = 0.7,
   delay = 0,
 }: RevealOptions): Variants => ({
   hidden: {
-    opacity: 0,
     x: direction === "left" ? -distance : direction === "right" ? distance : 0,
     y: direction === "up" ? distance : 0,
     scale,
-    ...(blur && { filter: "blur(10px)" }),
   },
   show: {
-    opacity: 1,
     x: 0,
     y: 0,
     scale: 1,
-    ...(blur && {
-      filter: "blur(0px)",
-      // A leftover `filter` would disable `backdrop-filter` on every descendant.
-      transitionEnd: { filter: "none" },
-    }),
     transition: { duration, delay, ease: EASE_OUT },
   },
 })
@@ -65,7 +59,6 @@ type RevealProps = HTMLMotionProps<"div"> & RevealOptions
 const splitOptions = ({
   direction,
   distance,
-  blur,
   scale,
   duration,
   delay,
@@ -74,7 +67,6 @@ const splitOptions = ({
   variants: revealVariants({
     direction,
     distance,
-    blur,
     scale,
     duration,
     delay,
@@ -82,7 +74,7 @@ const splitOptions = ({
   rest,
 })
 
-/** Fades and slides its content in once, when it scrolls into view. */
+/** Slides its content in once, when it scrolls into view. */
 export function Reveal(props: RevealProps) {
   const { variants, rest } = splitOptions(props)
   return <m.div {...entranceTrigger(false)} variants={variants} {...rest} />
