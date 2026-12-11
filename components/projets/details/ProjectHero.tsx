@@ -7,10 +7,11 @@ import SplitWords from "@/components/motion/SplitWords"
 type Props = {
   badgeLabel: string
   title: string
+  titleClassName?: string
+  invertTitleColors?: boolean
   summary: string
   tags: string[]
   image: string
-  gradient: [string, string]
   liveUrl: string
   sourceUrl?: string
   liveLabel: string
@@ -23,10 +24,11 @@ type Props = {
 const ProjectHero = ({
   badgeLabel,
   title,
+  titleClassName = "text-primary",
+  invertTitleColors = false,
   summary,
   tags,
   image,
-  gradient,
   liveUrl,
   sourceUrl,
   liveLabel,
@@ -36,12 +38,15 @@ const ProjectHero = ({
   credit,
 }: Props) => {
   const words = title.split(" ")
-  const highlighted = words.pop() ?? ""
+  const lastWord = words.pop() ?? ""
   const prefix = words.join(" ")
+  const [prefixClassName, lastWordClassName] = invertTitleColors
+    ? [titleClassName, undefined]
+    : [undefined, titleClassName]
 
   return (
-    <section className="pattern-section bg-white/50 dark:border-slate-800 dark:bg-slate-900/50">
-      <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 py-20 lg:grid-cols-2">
+    <section className="pattern-section bg-white/50 dark:bg-slate-900/50">
+      <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-16 px-6 py-20 lg:grid-cols-2">
         <RevealGroup
           onMount
           stagger={0.12}
@@ -49,7 +54,7 @@ const ProjectHero = ({
           className="order-2 space-y-8 lg:order-1"
         >
           <div className="space-y-4">
-            <RevealItem distance={16} blur className="flex flex-wrap gap-2">
+            <RevealItem distance={16} className="flex flex-wrap gap-2">
               <div className="text-primary bg-primary/10 border-primary/20 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold tracking-widest uppercase">
                 {badgeLabel}
               </div>
@@ -62,15 +67,19 @@ const ProjectHero = ({
             </RevealItem>
 
             <h1 className="text-foreground-light dark:text-foreground-dark text-5xl leading-tight font-black md:text-7xl">
-              {prefix && <SplitWords onMount delay={0.25} text={prefix} />}{" "}
+              {prefix && (
+                <SplitWords
+                  onMount
+                  delay={0.25}
+                  text={prefix}
+                  wordClassName={prefixClassName}
+                />
+              )}{" "}
               <SplitWords
                 onMount
                 delay={0.4}
-                text={highlighted}
-                wordClassName="bg-clip-text text-transparent"
-                wordStyle={{
-                  backgroundImage: `linear-gradient(90deg, ${gradient[0]}, ${gradient[1]})`,
-                }}
+                text={lastWord}
+                wordClassName={lastWordClassName}
               />
             </h1>
 
@@ -132,19 +141,20 @@ const ProjectHero = ({
 
         <Reveal
           direction="right"
-          distance={60}
+          distance={24}
           scale={0.94}
           duration={1}
           className="order-1 lg:order-2"
         >
           <div className="relative">
             <div className="bg-primary absolute inset-0 rounded-full opacity-10 blur-[120px]"></div>
-            <div className="bg-background-dark/80 overflow-hidden rounded-xl border border-slate-800/80 p-2">
+            <div className="bg-primary/30 border-primary/30 relative overflow-hidden rounded-xl border p-1">
               <Image
                 src={image}
                 alt={title}
                 width={1280}
                 height={800}
+                sizes="(max-width: 1023px) 100vw, 600px"
                 className="h-full w-full rounded-lg object-contain"
                 priority
               />

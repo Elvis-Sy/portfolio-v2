@@ -38,15 +38,22 @@ export default function CountUp({ value, duration = 1.6, className }: Props) {
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.6 })
   const reduce = useReducedMotion()
+  const readBeforeJs = useRef(false)
 
   useEffect(() => {
     const node = ref.current
     const parsed = parse(value)
-    if (!node || !parsed || reduce) return
+    if (!node || !parsed || reduce || readBeforeJs.current) return
 
-    // Before it is seen, show 0 so the count-up does not flash the final value first.
     if (!inView) {
-      node.textContent = parsed.format(0)
+      const { top, bottom } = node.getBoundingClientRect()
+      if (top < window.innerHeight && bottom > 0) {
+        // Already on screen when the JS loads: do not take the value back to 0.
+        readBeforeJs.current = true
+      } else {
+        // Not seen yet: show 0 so the count-up does not flash the final value first.
+        node.textContent = parsed.format(0)
+      }
       return
     }
 

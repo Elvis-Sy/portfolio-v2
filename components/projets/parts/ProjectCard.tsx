@@ -1,10 +1,10 @@
 "use client"
 
-import React, { useMemo, useRef, useEffect } from "react"
+import { useEffect, useRef } from "react"
 import { ArrowUpRightFromSquare } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
-import VanillaTilt from "vanilla-tilt"
+import VanillaTilt, { type HTMLVanillaTiltElement } from "vanilla-tilt"
 
 type Project = {
   id: string
@@ -24,47 +24,27 @@ type Props = {
 
 const MAX_VISIBLE_TAGS = 3
 
-const ProjectCard = React.memo(({ project, linkLabel, moreLabel }: Props) => {
+const ProjectCard = ({ project, linkLabel, moreLabel }: Props) => {
   const cardRef = useRef<HTMLDivElement>(null)
 
-  const { visibleTags, hiddenCount, hiddenTagsLabel } = useMemo(() => {
-    const visible = project.tags.slice(0, MAX_VISIBLE_TAGS)
-    const hidden = project.tags.slice(MAX_VISIBLE_TAGS)
-
-    return {
-      visibleTags: visible,
-      hiddenCount: hidden.length,
-      hiddenTagsLabel: hidden.join(", "),
-    }
-  }, [project.tags])
+  const visibleTags = project.tags.slice(0, MAX_VISIBLE_TAGS)
+  const hiddenTags = project.tags.slice(MAX_VISIBLE_TAGS)
 
   useEffect(() => {
-    const currentNode = cardRef.current
+    const card = cardRef.current as HTMLVanillaTiltElement | null
+    const canTilt = window.matchMedia(
+      "(pointer: fine) and (prefers-reduced-motion: no-preference)"
+    ).matches
+    if (!card || !canTilt) return
 
-    if (currentNode) {
-      if (
-        typeof window !== "undefined" &&
-        (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-          !window.matchMedia("(pointer: fine)").matches)
-      ) {
-        return
-      }
-
-      VanillaTilt.init(currentNode, {
-        max: 10,
-        speed: 400,
-        glare: true,
-        "max-glare": 0.15,
-        gyroscope: false,
-      })
-    }
-
-    return () => {
-      const anyCard = currentNode as HTMLElement & {
-        vanillaTilt?: { destroy?: () => void }
-      }
-      anyCard?.vanillaTilt?.destroy?.()
-    }
+    VanillaTilt.init(card, {
+      max: 10,
+      speed: 400,
+      glare: true,
+      "max-glare": 0.15,
+      gyroscope: false,
+    })
+    return () => card.vanillaTilt.destroy()
   }, [])
 
   return (
@@ -84,9 +64,9 @@ const ProjectCard = React.memo(({ project, linkLabel, moreLabel }: Props) => {
       >
         <Image
           src="/projects/project-bg.svg"
-          alt="background"
+          alt=""
           fill
-          className="pointer-events-none absolute inset-0 object-cover opacity-20"
+          className="pointer-events-none object-cover opacity-20"
         />
 
         <Image
@@ -94,6 +74,7 @@ const ProjectCard = React.memo(({ project, linkLabel, moreLabel }: Props) => {
           alt={project.title}
           width={500}
           height={300}
+          sizes="(max-width: 767px) 80vw, 400px"
           className="absolute top-8 -right-4 rounded-xl shadow-2xl transition-[scale,translate] duration-700 ease-out group-hover:-translate-y-2 group-hover:scale-105"
           style={{
             transform: "rotate(-18deg) translateZ(50px)",
@@ -121,12 +102,12 @@ const ProjectCard = React.memo(({ project, linkLabel, moreLabel }: Props) => {
                 </span>
               ))}
 
-              {hiddenCount > 0 && (
+              {hiddenTags.length > 0 && (
                 <span
-                  title={hiddenTagsLabel}
+                  title={hiddenTags.join(", ")}
                   className="border-primary text-primary flex max-w-full cursor-pointer items-center gap-2 rounded-full border-2 bg-slate-900/70 px-3 py-1.5 font-medium"
                 >
-                  +{hiddenCount} {moreLabel}
+                  +{hiddenTags.length} {moreLabel}
                 </span>
               )}
             </div>
@@ -141,7 +122,7 @@ const ProjectCard = React.memo(({ project, linkLabel, moreLabel }: Props) => {
 
             <Link
               href={project.href}
-              className="text-primary inline-flex items-center gap-2 font-bold hover:underline"
+              className="md:text-primary max-md:bg-primary max-md:shadow-primary/30 inline-flex items-center gap-2 font-bold max-[374px]:text-sm max-[339px]:text-xs max-md:w-full max-md:justify-center max-md:rounded-xl max-md:px-2 max-md:py-3 max-md:text-white max-md:shadow-lg max-md:transition-transform max-md:active:scale-95 md:hover:underline"
             >
               {linkLabel}
               <ArrowUpRightFromSquare size={18} />
@@ -151,8 +132,6 @@ const ProjectCard = React.memo(({ project, linkLabel, moreLabel }: Props) => {
       </div>
     </article>
   )
-})
-
-ProjectCard.displayName = "ProjectCard"
+}
 
 export default ProjectCard

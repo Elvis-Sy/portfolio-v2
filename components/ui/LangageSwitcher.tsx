@@ -3,6 +3,7 @@
 import { useLocale } from "next-intl"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
+import { SCROLL_STORAGE_KEY } from "../RestoreScroll"
 
 const LangageSwitcher = () => {
   const locale = useLocale()
@@ -13,22 +14,14 @@ const LangageSwitcher = () => {
   const menuRef = useRef<HTMLDivElement>(null)
 
   const getLocaleHref = (targetLocale: string) => {
-    const safePath = pathname ?? "/"
-    const segments = safePath.split("/")
-    if (segments.length > 1) {
-      segments[1] = targetLocale
-    }
-    const basePath = segments.join("/") || `/${targetLocale}`
-    const query = searchParams?.toString()
-    const hash = typeof window !== "undefined" ? window.location.hash : ""
-    const withQuery = query ? `${basePath}?${query}` : basePath
-    return `${withQuery}${hash}`
+    const segments = pathname.split("/")
+    segments[1] = targetLocale
+    const query = searchParams.toString()
+    return `${segments.join("/")}${query && `?${query}`}${window.location.hash}`
   }
 
   const onChange = (value: string) => {
-    if (typeof window !== "undefined") {
-      sessionStorage.setItem("locale-switch-scroll-y", String(window.scrollY))
-    }
+    sessionStorage.setItem(SCROLL_STORAGE_KEY, String(window.scrollY))
     router.push(getLocaleHref(value), { scroll: false })
     setOpen(false)
   }
@@ -59,22 +52,17 @@ const LangageSwitcher = () => {
 
       {open && (
         <div className="bg-background-light dark:bg-background-dark absolute right-0 z-50 mt-2 w-28 rounded-md border border-slate-200 shadow-lg dark:border-slate-700">
-          <button
-            type="button"
-            role="menuitem"
-            onClick={() => onChange("fr")}
-            className="w-full px-3 py-2 text-left text-sm font-semibold uppercase hover:bg-slate-100 dark:hover:bg-slate-800"
-          >
-            FR
-          </button>
-          <button
-            type="button"
-            role="menuitem"
-            onClick={() => onChange("en")}
-            className="w-full px-3 py-2 text-left text-sm font-semibold uppercase hover:bg-slate-100 dark:hover:bg-slate-800"
-          >
-            EN
-          </button>
+          {["fr", "en"].map((value) => (
+            <button
+              key={value}
+              type="button"
+              role="menuitem"
+              onClick={() => onChange(value)}
+              className="w-full px-3 py-2 text-left text-sm font-semibold uppercase hover:bg-slate-100 dark:hover:bg-slate-800"
+            >
+              {value}
+            </button>
+          ))}
         </div>
       )}
     </div>

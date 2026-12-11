@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises"
-import { join } from "node:path"
 import { ImageResponse } from "next/og"
 import { notFound } from "next/navigation"
 import { getTranslations } from "next-intl/server"
@@ -8,6 +6,7 @@ import {
   PROJECT_ORDER,
 } from "@/components/projets/details/projectDetails.data"
 import { locales } from "@/i18n/request"
+import { publicImageAsPng } from "@/lib/ogImage"
 import { SITE_NAME } from "@/lib/seo"
 
 export const alt = `${SITE_NAME} — Portfolio`
@@ -21,14 +20,21 @@ export const generateStaticParams = () =>
     PROJECT_ORDER.map((projectId) => ({ locale, projectId }))
   )
 
+/** Luminosité perçue (0 à 1) d'une couleur #rrggbb. */
+const brightness = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255
+}
+
 export default async function Image({ params }: Props) {
   const { locale, projectId } = await params
   const meta = PROJECT_DETAIL_META[projectId]
   if (!meta) notFound()
 
   const t = await getTranslations({ locale, namespace: "Projets" })
-  const screenshot = await readFile(join(process.cwd(), "public", meta.image))
-  const screenshotSrc = `data:image/png;base64,${screenshot.toString("base64")}`
+  const screenshotSrc = await publicImageAsPng(meta.image)
+  // Texte sombre sur les dégradés clairs, sinon le titre est illisible
+  const textColor = brightness(meta.gradient[0]) > 0.75 ? "#0a0f1a" : "white"
 
   return new ImageResponse(
     <div
@@ -46,7 +52,7 @@ export default async function Image({ params }: Props) {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "baseline",
-          color: "white",
+          color: textColor,
         }}
       >
         <div style={{ fontSize: 64 }}>{t(`projects.${projectId}.title`)}</div>

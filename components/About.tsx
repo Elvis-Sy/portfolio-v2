@@ -49,8 +49,8 @@ const About = () => {
             <h3 className="text-foreground-light/90 dark:text-foreground-dark/90 relative text-3xl leading-tight font-black md:text-4xl">
               <SplitWords text={t("titlePrefix")} />{" "}
               <m.span
-                initial={{ opacity: 0, scale: 0.4, rotate: -20 }}
-                whileInView={{ opacity: 1, scale: 1, rotate: 3 }}
+                initial={{ scale: 0.9, rotate: 0 }}
+                whileInView={{ scale: 1, rotate: 3 }}
                 viewport={{ once: true, amount: 0.8 }}
                 transition={{
                   type: "spring",
@@ -96,7 +96,7 @@ const About = () => {
           <div className="relative">
             <Reveal
               direction="right"
-              distance={60}
+              distance={24}
               scale={0.94}
               duration={0.9}
               className="bg-primary/10 border-primary/10 relative rounded-3xl border p-8"
@@ -104,22 +104,24 @@ const About = () => {
               <div className="bg-background-dark aspect-video overflow-hidden rounded-xl shadow-2xl">
                 <video
                   className="h-full w-full object-cover opacity-80"
-                  src="/me/demos.mp4"
                   autoPlay
                   muted
                   loop
                   playsInline
-                  preload="metadata"
-                  poster="https://via.placeholder.com/800x450.png?text=Workspace+video"
-                />
+                  poster="/me/demos-poster.webp"
+                >
+                  <source src="/me/demos.webm" type="video/webm" />
+                  {/* Secours pour les anciens iPhone, qui ne lisent pas le WebM */}
+                  <source src="/me/demos.mp4" type="video/mp4" />
+                </video>
               </div>
             </Reveal>
 
             {badges.map((badge, index) => (
               <m.div
                 key={index}
-                initial={{ opacity: 0, scale: 0.3 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ scale: 0.8 }}
+                whileInView={{ scale: 1 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{
                   type: "spring",

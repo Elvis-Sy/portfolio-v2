@@ -123,10 +123,11 @@ export default async function ProjectDetailsPage({ params }: Props) {
         <ProjectHero
           badgeLabel={t("common.badge")}
           title={title}
+          titleClassName={projectMeta.titleClassName}
+          invertTitleColors={projectMeta.invertTitleColors}
           summary={content.summary}
           tags={tags}
           image={projectMeta.image}
-          gradient={projectMeta.gradient}
           liveUrl={projectMeta.liveUrl}
           sourceUrl={projectMeta.sourceUrl}
           liveLabel={t("common.liveDemo")}
@@ -144,7 +145,6 @@ export default async function ProjectDetailsPage({ params }: Props) {
           <div className="lg:col-span-2">
             <ProjectOverview
               content={content}
-              stats={content.stats}
               overviewLabel={t("common.overviewLabel")}
               challengeTitle={t("common.challengeTitle")}
               solutionLabel={t("common.solutionLabel")}
@@ -156,7 +156,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
             />
           </div>
 
-          <Reveal direction="right" distance={40} delay={0.2}>
+          <Reveal direction="right" distance={24} delay={0.2}>
             <ProjectSidebar
               meta={projectMeta}
               content={content}

@@ -1,6 +1,6 @@
 "use client"
 
-import type { CSSProperties } from "react"
+import { Fragment } from "react"
 import * as m from "motion/react-m"
 import type { Variants } from "motion/react"
 import { EASE_OUT, entranceTrigger, staggerVariants } from "./Reveal"
@@ -8,30 +8,29 @@ import { EASE_OUT, entranceTrigger, staggerVariants } from "./Reveal"
 type Props = {
   text: string
   className?: string
-  /** Class / style applied to every word (e.g. a gradient, which must sit on the word itself). */
+  /** Class applied to every word (e.g. a gradient, which must sit on the word itself). */
   wordClassName?: string
-  wordStyle?: CSSProperties
   delay?: number
   stagger?: number
   onMount?: boolean
 }
 
+// Words stay readable in the hidden state, see revealVariants in ./Reveal.
 const WORD: Variants = {
-  hidden: { y: "110%", rotate: 4 },
-  show: { y: "0%", rotate: 0, transition: { duration: 0.8, ease: EASE_OUT } },
+  hidden: { y: "35%" },
+  show: { y: "0%", transition: { duration: 0.8, ease: EASE_OUT } },
 }
 
 const VIEWPORT = { once: true, amount: 0.5 }
 
 /**
- * Masked word-by-word reveal. Screen readers get the plain sentence,
+ * Word-by-word reveal. Screen readers get the plain sentence,
  * the animated copy is aria-hidden.
  */
 export default function SplitWords({
   text,
   className,
   wordClassName = "",
-  wordStyle,
   delay = 0,
   stagger = 0.06,
   onMount = false,
@@ -46,20 +45,16 @@ export default function SplitWords({
     >
       <span className="sr-only">{text}</span>
       {words.map((w, i) => (
-        <span
-          key={i}
-          aria-hidden
-          className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom"
-        >
+        <Fragment key={i}>
+          {i > 0 && " "}
           <m.span
-            className={`inline-block origin-bottom-left ${wordClassName}`}
-            style={wordStyle}
+            aria-hidden
+            className={`inline-block ${wordClassName}`}
             variants={WORD}
           >
             {w}
           </m.span>
-          {i < words.length - 1 && " "}
-        </span>
+        </Fragment>
       ))}
     </m.span>
   )

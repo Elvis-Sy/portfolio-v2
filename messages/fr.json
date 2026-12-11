@@ -1,8 +1,8 @@
 {
   "Metadata": {
-    "title": "Elvis Sylvano | Développeur fullstack orienté backend",
-    "description": "Développeur fullstack orienté backend basé à Antananarivo : API sécurisées, Next.js, NestJS, PostgreSQL et DevOps. Découvrez mes projets et mon parcours.",
-    "jobTitle": "Développeur fullstack orienté backend",
+    "title": "Elvis Sylvano | Software engineer",
+    "description": "Software engineer et développeur fullstack à Antananarivo : API sécurisées, Next.js, NestJS, PostgreSQL et DevOps. Découvrez mes projets.",
+    "jobTitle": "Software engineer",
     "ogTagline": "API sécurisées · Next.js · NestJS · PostgreSQL · DevOps"
   },
   "Hero": {
@@ -144,7 +144,13 @@
       {
         "id": "languages",
         "title": "Langages",
-        "items": ["JavaScript (ES6+)", "TypeScript", "Python", "HTML5/CSS3"]
+        "items": [
+          "JavaScript (ES6+)",
+          "TypeScript",
+          "Python",
+          "Java",
+          "HTML5/CSS3"
+        ]
       },
       {
         "id": "frameworks",
@@ -156,18 +162,34 @@
           "NestJS",
           "Django",
           "FastAPI",
+          "Spring Boot",
           "Tailwind CSS / DaisyUI"
         ]
       },
       {
         "id": "databases",
         "title": "Bases de données",
-        "items": ["PostgreSQL", "MongoDB", "MySQL", "Supabase"]
+        "items": [
+          "PostgreSQL",
+          "MongoDB",
+          "MySQL",
+          "Redis",
+          "Supabase",
+          "Prisma",
+          "Drizzle ORM"
+        ]
       },
       {
         "id": "tools",
         "title": "Outils",
-        "items": ["Git / GitHub", "GitLab", "Docker", "AWS (S3, EC2)", "Figma"]
+        "items": [
+          "Git / GitHub",
+          "GitLab",
+          "Docker",
+          "AWS (S3, EC2)",
+          "Vitest",
+          "Figma"
+        ]
       }
     ]
   },
@@ -227,12 +249,12 @@
   },
   "ProjectDetails": {
     "common": {
-      "badge": "Etude de cas",
+      "badge": "Étude de cas",
       "backToPortfolio": "Retour portfolio",
-      "liveDemo": "Demo live",
+      "liveDemo": "Démo live",
       "sourceCode": "Code source",
       "techUsed": "Technologies utilisées",
-      "overviewLabel": "01. Vue génerale",
+      "overviewLabel": "01. Vue générale",
       "challengeTitle": "Le challenge",
       "solutionTitle": "Solutions implémentées",
       "featuresTitle": "Fonctionnalités clés",
@@ -246,9 +268,9 @@
       "companyLabel": "Entreprise",
       "projectBy": "Projet de {company}",
       "solutionLabel": "02. Solution",
-      "statsSectionLabel": "03. Impact & Resultats",
+      "statsSectionLabel": "03. Impact & Résultats",
       "featuresSectionLabel": "04. Fonctionnalités",
-      "statsTitle": "Resultats mesurables"
+      "statsTitle": "Résultats mesurables"
     },
     "projects": {
       "vokatrao": {
@@ -296,26 +318,26 @@
         "industry": "Agribusiness"
       },
       "flotmax": {
-        "summary": "Plateforme pedagogique pour resoudre, simuler et visualiser les problemes de flot maximal avec une interface simple et rapide.",
-        "challenge": "On nous a demandé de programmer le processus et les étapes de calcul pour résoudre un problème de flot maximal afin de faciler la vérification sur papier.",
+        "summary": "Plateforme pédagogique pour résoudre, simuler et visualiser les problèmes de flot maximal avec une interface simple et rapide.",
+        "challenge": "On nous a demandé de programmer le processus et les étapes de calcul pour résoudre un problème de flot maximal afin de faciliter la vérification sur papier.",
         "challengePoints": [
-          "Implementer des algorithmes de Ford-Fulkerson et de MANUEL BLOCH.",
-          "Utiliser du parcours DFS."
+          "Implémenter les algorithmes de Ford-Fulkerson et de Manuel Bloch.",
+          "Utiliser le parcours DFS."
         ],
-        "solution": "Une interface interactive à été créée pour dessiner les graphes, lancer les calculs et afficher les etapes de chaque iteration jusqu'à obtenir le flot maximal.",
-        "solutionHighlight": "La solution a accéleré la comprehension des algorithmes et reduit le temps de résolution des exercices complexes.",
+        "solution": "Une interface interactive a été créée pour dessiner les graphes, lancer les calculs et afficher les étapes de chaque itération jusqu'à obtenir le flot maximal.",
+        "solutionHighlight": "La solution a accéléré la compréhension des algorithmes et réduit le temps de résolution des exercices complexes.",
         "features": [
           {
-            "title": "Simulation pas-a-pas",
-            "desc": "Affichage detaille des itérations pour suivre chaque mise à jour de capacité."
+            "title": "Simulation pas à pas",
+            "desc": "Affichage détaillé des itérations pour suivre chaque mise à jour de capacité."
           },
           {
-            "title": "Edition de graphe",
-            "desc": "Ajout/suppression rapide de noeuds et d'aretes avec contrôles de contraintes."
+            "title": "Édition de graphe",
+            "desc": "Ajout/suppression rapide de nœuds et d'arêtes avec contrôles de contraintes."
           },
           {
-            "title": "Verification automatique",
-            "desc": "Validation des reponses et detection des incoherences de modelisation."
+            "title": "Vérification automatique",
+            "desc": "Validation des réponses et détection des incohérences de modélisation."
           }
         ],
         "stats": [
@@ -328,19 +350,19 @@
             "label": "Plus de cas testés"
           }
         ],
-        "timeline": "2 semaine",
+        "timeline": "2 semaines",
         "role": "Programmeur principal",
-        "industry": "Education"
+        "industry": "Éducation"
       },
       "moodspace": {
-        "summary": "Application de suivi d'humeur avec visualisations temporelles pour aider les utilisateurs à mieux comprendre leurs cycles emotionnels.",
+        "summary": "Application de suivi d'humeur avec visualisations temporelles pour aider les utilisateurs à mieux comprendre leurs cycles émotionnels.",
         "challenge": "Les utilisateurs manquaient d'outils simples pour enregistrer leur humeur et canaliser leur attention.",
         "challengePoints": [
           "Appliquer une solution 'Client-side Storage'.",
           "Créer des graphiques clairs pour visualiser les tendances.",
           "Rendre l'expérience engageante pour encourager une utilisation régulière."
         ],
-        "solution": "Creation d'un parcours ultra-simple de saisie, graphiques hebdomadaires et d'autres sections conviviales.",
+        "solution": "Création d'un parcours ultra-simple de saisie, graphiques hebdomadaires et d'autres sections conviviales.",
         "solutionHighlight": "L'application permet aux utilisateurs de mieux comprendre leurs émotions et d'adopter des habitudes de suivi régulières.",
         "features": [
           {
@@ -362,17 +384,17 @@
         ],
         "stats": [
           {
-            "value": "4.7/5",
-            "label": "Note moyenne d'humeur"
+            "value": "4,7/5",
+            "label": "Humeur moyenne des utilisateurs"
           }
         ],
         "timeline": "1,5 semaine",
-        "role": "Developpeur",
+        "role": "Développeur",
         "industry": "HealthTech"
       },
       "portfolio-2": {
-        "summary": "Deuxième version de mon portfolio avec accent sur performances, modularite et meilleure présentation des projets.",
-        "challenge": "Le site précedent était limité pour présenter des cas pratiques détaillés et évoluer facilement, et manquait de fluidité et de rapidité au démarrage.",
+        "summary": "Deuxième version de mon portfolio avec accent sur performances, modularité et meilleure présentation des projets.",
+        "challenge": "Le site précédent était limité pour présenter des cas pratiques détaillés et évoluer facilement, et manquait de fluidité et de rapidité au démarrage.",
         "challengePoints": [
           "Améliorer les performances pour un chargement plus rapide.",
           "Optimiser l'expérience utilisateur avec des animations et un design plus uniforme.",
@@ -383,7 +405,7 @@
         "features": [
           {
             "title": "Design system cohérent",
-            "desc": "Composants harmonisés pour garantir une identite visuelle stable."
+            "desc": "Composants harmonisés pour garantir une identité visuelle stable."
           },
           {
             "title": "Dark/Light mode",
@@ -395,7 +417,7 @@
           },
           {
             "title": "Pages détail projet",
-            "desc": "Navigation dediée pour exposer challenge, solution et impact."
+            "desc": "Navigation dédiée pour exposer challenge, solution et impact."
           }
         ],
         "stats": [
@@ -409,11 +431,11 @@
           }
         ],
         "timeline": "2 semaines",
-        "role": "Developpeur",
+        "role": "Développeur",
         "industry": "Personal brand"
       },
       "portfolio": {
-        "summary": "Premiere version du portfolio qui a servi de base pour structurer mon positionnement et mes premiers projets publics.",
+        "summary": "Première version du portfolio qui a servi de base pour structurer mon positionnement et mes premiers projets publics.",
         "challenge": "Mettre en ligne rapidement une vitrine professionnelle tout en gardant un style propre et moderne.",
         "challengePoints": [
           "Livrer dans un délai court pour ne pas perdre de visibilité.",
@@ -428,12 +450,12 @@
             "desc": "Présentation directe du profil et des contacts."
           },
           {
-            "title": "Sections éssentielles",
-            "desc": "Experience, projets et contact accessibles en un scroll."
+            "title": "Sections essentielles",
+            "desc": "Expérience, projets et contact accessibles en un scroll."
           },
           {
-            "title": "Theme moderne",
-            "desc": "Palette et typographie coherentes avec une image futuristique."
+            "title": "Thème moderne",
+            "desc": "Palette et typographie cohérentes avec une image futuriste."
           }
         ],
         "stats": [
@@ -447,7 +469,7 @@
           }
         ],
         "timeline": "1 semaine",
-        "role": "Developpeur",
+        "role": "Développeur",
         "industry": "Personal brand"
       }
     }
