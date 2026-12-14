@@ -1,14 +1,12 @@
 "use client"
 
-import { useEffect, useSyncExternalStore } from "react"
+import { useSyncExternalStore } from "react"
 import { Sun, Moon } from "lucide-react"
-
-const THEME_KEY = "theme"
-const COOKIE_MAX_AGE = 60 * 60 * 24 * 365
+import { THEME_KEY } from "@/lib/theme"
 
 type Theme = "dark" | "light"
 
-// The source of truth is the "dark" class on <html> (set server-side from the cookie).
+// The source of truth is the "dark" class on <html> (set before first paint by THEME_SCRIPT).
 // Every SwitchTheme instance subscribes to it, so they all stay in sync.
 const subscribe = (onChange: () => void) => {
   const observer = new MutationObserver(onChange)
@@ -27,19 +25,10 @@ const applyTheme = (theme: Theme) => {
   try {
     localStorage.setItem(THEME_KEY, theme)
   } catch {}
-  document.cookie = `${THEME_KEY}=${theme}; path=/; max-age=${COOKIE_MAX_AGE}; samesite=lax`
 }
 
 export default function SwitchTheme() {
   const isDark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
-
-  // No cookie yet: fall back to the theme saved in localStorage.
-  useEffect(() => {
-    if (/(?:^|; )theme=(dark|light)/.test(document.cookie)) return
-    try {
-      if (localStorage.getItem(THEME_KEY) === "dark") applyTheme("dark")
-    } catch {}
-  }, [])
 
   return (
     <button

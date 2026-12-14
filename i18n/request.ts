@@ -1,7 +1,7 @@
 import { getRequestConfig } from "next-intl/server"
+import { defaultLocale, locales } from "./config"
 
-export const locales = ["en", "fr"]
-export const defaultLocale = "fr"
+export { defaultLocale, locales }
 
 export default getRequestConfig(async ({ locale, requestLocale }) => {
   const resolvedLocale = locale ?? (await requestLocale) ?? defaultLocale
