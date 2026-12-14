@@ -1,14 +1,14 @@
 "use client"
 
 import { useLocale } from "next-intl"
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { SCROLL_STORAGE_KEY } from "../RestoreScroll"
+import { locales } from "@/i18n/config"
 
 const LangageSwitcher = () => {
   const locale = useLocale()
   const pathname = usePathname()
-  const searchParams = useSearchParams()
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
@@ -16,8 +16,9 @@ const LangageSwitcher = () => {
   const getLocaleHref = (targetLocale: string) => {
     const segments = pathname.split("/")
     segments[1] = targetLocale
-    const query = searchParams.toString()
-    return `${segments.join("/")}${query && `?${query}`}${window.location.hash}`
+    // Lu au clic : useSearchParams empêcherait le rendu statique des pages
+    const { search, hash } = window.location
+    return `${segments.join("/")}${search}${hash}`
   }
 
   const onChange = (value: string) => {
@@ -52,7 +53,7 @@ const LangageSwitcher = () => {
 
       {open && (
         <div className="bg-background-light dark:bg-background-dark absolute right-0 z-50 mt-2 w-28 rounded-md border border-slate-200 shadow-lg dark:border-slate-700">
-          {["fr", "en"].map((value) => (
+          {locales.map((value) => (
             <button
               key={value}
               type="button"

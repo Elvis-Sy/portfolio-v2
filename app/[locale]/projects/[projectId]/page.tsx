@@ -1,7 +1,6 @@
 import Link from "next/link"
 import { ArrowLeft, ArrowRight } from "lucide-react"
-import { getTranslations } from "next-intl/server"
-import { notFound } from "next/navigation"
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import Footer from "@/components/Footer"
 import ProjectDetailsHeader from "@/components/projets/details/ProjectDetailsHeader"
 import ProjectHero from "@/components/projets/details/ProjectHero"
@@ -9,6 +8,7 @@ import ProjectOverview from "@/components/projets/details/ProjectOverview"
 import ProjectSidebar from "@/components/projets/details/ProjectSidebar"
 import {
   PROJECT_DETAIL_META,
+  PROJECT_ORDER,
   getAdjacentProjectId,
   getProjectStackPreview,
 } from "@/components/projets/details/projectDetails.data"
@@ -17,6 +17,7 @@ import { Reveal } from "@/components/motion/Reveal"
 import { cn } from "@/lib/cn"
 import { OG_LOCALES, SITE_NAME, localizedAlternates } from "@/lib/seo"
 import type { Metadata } from "next"
+import { locales } from "@/i18n/config"
 
 type Props = {
   params: Promise<{ locale: string; projectId: string }>
@@ -67,10 +68,15 @@ const ProjectNavCard = ({
   )
 }
 
+// Pages pré-générées pour chaque projet ; tout autre id renvoie un 404
+export const generateStaticParams = () =>
+  locales.flatMap((locale) =>
+    PROJECT_ORDER.map((projectId) => ({ locale, projectId }))
+  )
+export const dynamicParams = false
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, projectId } = await params
-  if (!PROJECT_DETAIL_META[projectId]) return {}
-
   const tProjects = await getTranslations({ locale, namespace: "Projets" })
   const t = await getTranslations({ locale, namespace: "ProjectDetails" })
   const title = tProjects(`projects.${projectId}.title`)
@@ -97,10 +103,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProjectDetailsPage({ params }: Props) {
   const { locale, projectId } = await params
 
+  setRequestLocale(locale)
   const projectMeta = PROJECT_DETAIL_META[projectId]
-  if (!projectMeta) {
-    notFound()
-  }
 
   const tProjects = await getTranslations({ locale, namespace: "Projets" })
   const t = await getTranslations({ locale, namespace: "ProjectDetails" })

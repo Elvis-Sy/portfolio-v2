@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server"
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import Navbar from "../../components/Navbar"
 import Hero from "../../components/Hero"
 import About from "@/components/About"
@@ -13,6 +13,7 @@ type Props = { params: Promise<{ locale: string }> }
 
 export default async function Home({ params }: Props) {
   const { locale } = await params
+  setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: "Metadata" })
 
   // Données structurées : aident Google à relier le nom, le site et les profils
